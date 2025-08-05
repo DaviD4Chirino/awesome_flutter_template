@@ -1,6 +1,7 @@
 import 'package:awesome_flutter_template/extensions/double_extensions/sized_box_extension.dart';
+import 'package:awesome_flutter_template/modules/settings/pages/atoms/language_switcher_atom.dart';
+import 'package:awesome_flutter_template/modules/settings/pages/atoms/theme_mode_switch_atom.dart';
 import 'package:awesome_flutter_template/tokens/app/app_sizing.dart';
-import 'package:awesome_flutter_template/tokens/app/app_spacing.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -12,7 +13,6 @@ class SettingsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text("Settings")),
       body: ListView(
-        padding: const EdgeInsets.all(AppSpacing.md),
         children: [
           AppSizing.xxl.sizedBoxH,
           SvgPicture.asset(
@@ -22,6 +22,8 @@ class SettingsPage extends StatelessWidget {
           ),
           AppSizing.xxl.sizedBoxH,
           Divider(),
+          ThemeModeSwitchAtom(),
+          LanguageSwitcherAtom(),
         ],
       ),
     );
