@@ -1,4 +1,8 @@
+import 'package:awesome_flutter_template/extensions/double_extensions/sized_box_extension.dart';
+import 'package:awesome_flutter_template/tokens/app/app_sizing.dart';
+import 'package:awesome_flutter_template/tokens/app/app_spacing.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -7,7 +11,19 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Settings")),
-      body: const Center(child: Text("Settings page")),
+      body: ListView(
+        padding: const EdgeInsets.all(AppSpacing.md),
+        children: [
+          AppSizing.xxl.sizedBoxH,
+          SvgPicture.asset(
+            "assets/icons/logo/logo.svg",
+            width: AppSizing.xxxl,
+            height: AppSizing.xxxl,
+          ),
+          AppSizing.xxl.sizedBoxH,
+          Divider(),
+        ],
+      ),
     );
   }
 }

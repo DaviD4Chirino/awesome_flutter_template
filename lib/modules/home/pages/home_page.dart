@@ -1,3 +1,4 @@
+import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
@@ -11,7 +12,17 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Center(child: Text("The counter is ")),
+      appBar: AppBar(
+        title: const Text("Home"),
+        actions: [
+          IconButton(
+            onPressed: () {
+              Navigator.pushNamed(context, AppRoutes.settings);
+            },
+            icon: const Icon(Icons.settings),
+          ),
+        ],
+      ),
     );
   }
 }
