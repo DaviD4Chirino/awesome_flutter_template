@@ -69,11 +69,11 @@ abstract class AppLocalizations {
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
+  static AppLocalizations of(BuildContext context) {
     return Localizations.of<AppLocalizations>(
       context,
       AppLocalizations,
-    );
+    )!;
   }
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
@@ -103,11 +103,11 @@ abstract class AppLocalizations {
     Locale('es'),
   ];
 
-  /// No description provided for @helloWorld.
+  /// The title of the home page.
   ///
   /// In en, this message translates to:
-  /// **'Hello World'**
-  String get helloWorld;
+  /// **'Home'**
+  String get homeTitle;
 }
 
 class _AppLocalizationsDelegate

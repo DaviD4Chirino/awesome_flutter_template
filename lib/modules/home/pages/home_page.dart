@@ -1,3 +1,4 @@
+import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:flutter/material.dart';
 
@@ -13,7 +14,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text("Home"),
+        title: Text(AppLocalizations.of(context).homeTitle),
         actions: [
           IconButton(
             onPressed: () {
