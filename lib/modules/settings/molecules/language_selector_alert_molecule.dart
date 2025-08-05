@@ -1,5 +1,6 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/providers/translation.dart';
+import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -15,6 +16,7 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
     return AlertDialog(
       title: const Text("Select language"),
       content: ListView.builder(
+        shrinkWrap: true,
         itemCount: AppLocalizations.supportedLocales.length,
         itemBuilder: (context, index) {
           final currentLocale =
@@ -28,25 +30,12 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
 
           return ListTile(
             selected: currentLocale == locale,
-            leading: leading(context, currentLocale),
+            leading:
+                LocaleCodeAtom(currentLocale.toLanguageTag()),
             title: title(context, currentLocale),
             onTap: onTap,
           );
         },
-      ),
-    );
-  }
-
-  Text leading(
-    BuildContext context,
-    Locale currentLocale,
-  ) {
-    final ThemeData theme = Theme.of(context);
-    return Text(
-      currentLocale.toLanguageTag().toUpperCase(),
-      style: TextStyle(
-        fontSize: theme.textTheme.bodyLarge?.fontSize,
-        fontWeight: FontWeight.bold,
       ),
     );
   }

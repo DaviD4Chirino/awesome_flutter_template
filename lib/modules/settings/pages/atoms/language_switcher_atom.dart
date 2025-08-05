@@ -1,4 +1,6 @@
 import 'package:awesome_flutter_template/modules/settings/molecules/language_selector_alert_molecule.dart';
+import 'package:awesome_flutter_template/providers/translation.dart';
+import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -7,10 +9,12 @@ class LanguageSwitcherAtom extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final Locale currentLocale = ref.watch(translationProvider);
+
     return ListTile(
       title: const Text("Language"),
       leading: const Icon(Icons.translate),
-      trailing: const Icon(Icons.arrow_right),
+      trailing: LocaleCodeAtom(currentLocale.toLanguageTag()),
       subtitle: const Text("Switch languages"),
       onTap: () {
         showDialog(
