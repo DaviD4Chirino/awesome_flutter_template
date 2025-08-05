@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/modules/home/pages/home_page.dart';
+import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -14,7 +14,8 @@ class MainApp extends StatelessWidget {
     return MaterialApp(
       title: "Awesome Flutter Template",
       debugShowCheckedModeBanner: false,
-      home: HomePage(),
+      initialRoute: AppRoutes.initial,
+      routes: AppRoutes.routes,
     );
   }
 }
