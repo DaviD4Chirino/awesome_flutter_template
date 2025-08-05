@@ -1,0 +1,7 @@
+{
+  "@@locale": "en",
+  "homeTitle": "Home",
+  "@homeTitle": {
+    "description": "The title of the home page."
+  }
+}
