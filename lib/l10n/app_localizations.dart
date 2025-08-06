@@ -135,6 +135,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Switch Languages'**
   String get languageSwitcherSubtitle;
+
+  /// No description provided for @languageSelectorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select language'**
+  String get languageSelectorTitle;
 }
 
 class _AppLocalizationsDelegate

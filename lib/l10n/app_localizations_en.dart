@@ -25,4 +25,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSwitcherSubtitle => 'Switch Languages';
+
+  @override
+  String get languageSelectorTitle => 'Select language';
 }

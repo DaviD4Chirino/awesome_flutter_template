@@ -14,5 +14,7 @@
   "languageSwitcherTitle": "Language",
   "@languageSwitcherTitle": {},
   "languageSwitcherSubtitle": "Switch Languages",
-  "@languageSwitcherSubtitle": {}
+  "@languageSwitcherSubtitle": {},
+  "languageSelectorTitle": "Select language",
+  "@languageSelectorTitle": {}
 }

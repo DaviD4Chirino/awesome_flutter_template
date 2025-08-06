@@ -6,5 +6,6 @@
   "settingsTitle": "Configuración",
   "themeModeTitle": "Cambiar Tema",
   "languageSwitcherTitle": "Idioma",
-  "languageSwitcherSubtitle": "Cambiar lenguaje"
+  "languageSwitcherSubtitle": "Cambiar lenguaje",
+  "languageSelectorTitle": "Seleccionar idioma"
 }

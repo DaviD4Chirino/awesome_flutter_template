@@ -14,7 +14,9 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
     final locale = ref.watch(translationProvider);
 
     return AlertDialog(
-      title: const Text("Select language"),
+      title: Text(
+        AppLocalizations.of(context).languageSelectorTitle,
+      ),
       content: ListView.builder(
         shrinkWrap: true,
         itemCount: AppLocalizations.supportedLocales.length,
@@ -41,7 +43,9 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
   }
 
   Localizations title(
-      BuildContext context, Locale currentLocale) {
+    BuildContext context,
+    Locale currentLocale,
+  ) {
     return Localizations.override(
       context: context,
       locale: currentLocale,
