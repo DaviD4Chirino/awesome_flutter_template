@@ -39,3 +39,7 @@ flutter:
   assets:
     - assets/icons/logo/logo.svg
     - assets/icons/logo/logo_extended.svg
+    - assets/icons/logo/logo.png
+    - assets/icons/logo/logo-extended.png
+    - assets/icons/logo/logo-dark.png
+    - assets/icons/logo/logo-extended-dark.png
