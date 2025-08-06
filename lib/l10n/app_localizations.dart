@@ -100,11 +100,41 @@ abstract class AppLocalizations {
     Locale('es')
   ];
 
+  /// No description provided for @languageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageTitle;
+
   /// The title of the home page.
   ///
   /// In en, this message translates to:
   /// **'Home'**
   String get homeTitle;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @themeModeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme mode'**
+  String get themeModeTitle;
+
+  /// No description provided for @languageSwitcherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageSwitcherTitle;
+
+  /// No description provided for @languageSwitcherSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Languages'**
+  String get languageSwitcherSubtitle;
 }
 
 class _AppLocalizationsDelegate

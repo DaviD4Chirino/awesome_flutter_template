@@ -9,5 +9,20 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get languageTitle => 'English';
+
+  @override
   String get homeTitle => 'Home';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get themeModeTitle => 'Theme mode';
+
+  @override
+  String get languageSwitcherTitle => 'Language';
+
+  @override
+  String get languageSwitcherSubtitle => 'Switch Languages';
 }

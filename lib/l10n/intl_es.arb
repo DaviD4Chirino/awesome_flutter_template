@@ -1,4 +1,10 @@
 {
+  "@@author": "DaviD4C",
   "@@locale": "es",
-  "homeTitle": "Inicio"
+  "languageTitle": "Español",
+  "homeTitle": "Inicio",
+  "settingsTitle": "Configuración",
+  "themeModeTitle": "Tema",
+  "languageSwitcherTitle": "Idioma",
+  "languageSwitcherSubtitle": "Cambiar idioma"
 }

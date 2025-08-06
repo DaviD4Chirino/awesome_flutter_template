@@ -48,7 +48,7 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
       child: Builder(
         builder: (context) {
           return Text(
-            AppLocalizations.of(context).homeTitle,
+            AppLocalizations.of(context).languageTitle,
           );
         },
       ),
