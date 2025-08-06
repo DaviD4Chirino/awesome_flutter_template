@@ -10,11 +10,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+  AppLocalizations get t => AppLocalizations.of(context);
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text(AppLocalizations.of(context).homeTitle),
+        title: Text(t.homeTitle),
         actions: [
           IconButton(
             onPressed: () {

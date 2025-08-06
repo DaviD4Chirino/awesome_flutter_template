@@ -18,11 +18,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsTitle => 'Configuración';
 
   @override
-  String get themeModeTitle => 'Tema';
+  String get themeModeTitle => 'Cambiar Tema';
 
   @override
   String get languageSwitcherTitle => 'Idioma';
 
   @override
-  String get languageSwitcherSubtitle => 'Cambiar idioma';
+  String get languageSwitcherSubtitle => 'Cambiar lenguaje';
 }
