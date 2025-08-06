@@ -1,18 +1,15 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 
-class HomePage extends StatefulWidget {
+class HomePage extends HookWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  AppLocalizations get t => AppLocalizations.of(context);
-  @override
   Widget build(BuildContext context) {
+    final counter = useState(0);
+    AppLocalizations t = AppLocalizations.of(context);
     return Scaffold(
       appBar: AppBar(
         title: Text(t.homeTitle),
@@ -24,6 +21,11 @@ class _HomePageState extends State<HomePage> {
             icon: const Icon(Icons.settings),
           ),
         ],
+      ),
+      body: Center(child: Text("Counter: ${counter.value}")),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => counter.value++,
+        child: const Icon(Icons.add),
       ),
     );
   }
