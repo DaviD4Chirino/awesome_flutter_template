@@ -17,7 +17,7 @@ final class ThemeModeNotifierProvider
           argument: null,
           retry: null,
           name: r'themeModeNotifierProvider',
-          isAutoDispose: true,
+          isAutoDispose: false,
           dependencies: null,
           $allTransitiveDependencies: null,
         );
@@ -38,7 +38,7 @@ final class ThemeModeNotifierProvider
   }
 }
 
-String _$themeModeNotifierHash() => r'b7ce8fe77905bf8402208824c34c6a7b2e681d9f';
+String _$themeModeNotifierHash() => r'b64e20dd37e2a6e854359cd0a96e64c76f448b3e';
 
 abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
   ThemeMode build();

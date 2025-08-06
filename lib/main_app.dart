@@ -1,4 +1,5 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
+import 'package:awesome_flutter_template/providers/theme_mode.dart';
 import 'package:awesome_flutter_template/providers/translation.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
@@ -16,6 +17,9 @@ class _MainAppState extends ConsumerState<MainApp> {
   Locale get locale => ref.watch(translationNotifierProvider);
   TranslationNotifier get translationNotifier =>
       ref.read(translationNotifierProvider.notifier);
+  ThemeMode get themeModeProvider =>
+      ref.watch(themeModeNotifierProvider);
+
   @override
   void initState() {
     super.initState();
@@ -37,7 +41,7 @@ class _MainAppState extends ConsumerState<MainApp> {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: themeModeProvider,
       initialRoute: AppRoutes.initial,
       routes: AppRoutes.routes,
     );
