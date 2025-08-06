@@ -1,21 +1,38 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
+import 'package:awesome_flutter_template/providers/translation.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-class MainApp extends StatelessWidget {
+class MainApp extends ConsumerStatefulWidget {
   const MainApp({super.key});
-  static final enLocale = AppLocalizations.supportedLocales
-      .firstWhere((element) => element.toLanguageTag() == 'en');
-  static final systemLocale = AppLocalizations.supportedLocales
-      .firstWhere((element) => element.toLanguageTag() == 'es');
+
+  @override
+  ConsumerState<MainApp> createState() => _MainAppState();
+}
+
+class _MainAppState extends ConsumerState<MainApp> {
+  Locale get locale => ref.watch(translationProvider);
+  Translation get translationNotifier =>
+      ref.read(translationProvider.notifier);
+  @override
+  void initState() {
+    super.initState();
+
+    WidgetsBinding.instance.addPostFrameCallback((duration) {
+      if (!mounted) return;
+      ref.read(translationProvider.notifier).init();
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       localizationsDelegates:
           AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      locale: enLocale,
+      locale: locale,
       title: "Awesome Flutter Template",
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,

@@ -9,6 +9,8 @@ Future<void> main() async {
   runApp(const ProviderScope(child: MainApp()));
 }
 
-Future<void> initializations() async {
-  LocalStorage.init();
+Future<List<void>> initializations() async {
+  return Future.wait([
+    LocalStorage.init(),
+  ]);
 }
