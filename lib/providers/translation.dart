@@ -8,7 +8,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 part 'translation.g.dart';
 
 @Riverpod(keepAlive: true)
-class Translation extends _$Translation {
+class TranslationNotifier extends _$TranslationNotifier {
   @override
   Locale build() {
     /// Get the language code from the device

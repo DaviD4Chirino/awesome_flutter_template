@@ -10,7 +10,8 @@ class LanguageSwitcherAtom extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final Locale currentLocale = ref.watch(translationProvider);
+    final Locale currentLocale =
+        ref.watch(translationNotifierProvider);
 
     var t = AppLocalizations.of(context);
     return ListTile(

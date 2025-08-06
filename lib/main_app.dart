@@ -13,16 +13,16 @@ class MainApp extends ConsumerStatefulWidget {
 }
 
 class _MainAppState extends ConsumerState<MainApp> {
-  Locale get locale => ref.watch(translationProvider);
-  Translation get translationNotifier =>
-      ref.read(translationProvider.notifier);
+  Locale get locale => ref.watch(translationNotifierProvider);
+  TranslationNotifier get translationNotifier =>
+      ref.read(translationNotifierProvider.notifier);
   @override
   void initState() {
     super.initState();
 
     WidgetsBinding.instance.addPostFrameCallback((duration) {
       if (!mounted) return;
-      ref.read(translationProvider.notifier).init();
+      ref.read(translationNotifierProvider.notifier).init();
     });
   }
 

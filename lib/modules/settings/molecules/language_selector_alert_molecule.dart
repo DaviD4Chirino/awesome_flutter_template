@@ -10,8 +10,8 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final translationNotifier =
-        ref.read(translationProvider.notifier);
-    final locale = ref.watch(translationProvider);
+        ref.read(translationNotifierProvider.notifier);
+    final locale = ref.watch(translationNotifierProvider);
 
     return AlertDialog(
       title: Text(

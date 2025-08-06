@@ -6,27 +6,28 @@ part of 'translation.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-@ProviderFor(Translation)
-const translationProvider = TranslationProvider._();
+@ProviderFor(TranslationNotifier)
+const translationNotifierProvider = TranslationNotifierProvider._();
 
-final class TranslationProvider extends $NotifierProvider<Translation, Locale> {
-  const TranslationProvider._()
+final class TranslationNotifierProvider
+    extends $NotifierProvider<TranslationNotifier, Locale> {
+  const TranslationNotifierProvider._()
       : super(
           from: null,
           argument: null,
           retry: null,
-          name: r'translationProvider',
+          name: r'translationNotifierProvider',
           isAutoDispose: false,
           dependencies: null,
           $allTransitiveDependencies: null,
         );
 
   @override
-  String debugGetCreateSourceHash() => _$translationHash();
+  String debugGetCreateSourceHash() => _$translationNotifierHash();
 
   @$internal
   @override
-  Translation create() => Translation();
+  TranslationNotifier create() => TranslationNotifier();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(Locale value) {
@@ -37,9 +38,10 @@ final class TranslationProvider extends $NotifierProvider<Translation, Locale> {
   }
 }
 
-String _$translationHash() => r'6752167784656d36b66fb4f27bb8d8fc36b11052';
+String _$translationNotifierHash() =>
+    r'1d0912cc0e83330d8839df70b217ae7d7e14d37c';
 
-abstract class _$Translation extends $Notifier<Locale> {
+abstract class _$TranslationNotifier extends $Notifier<Locale> {
   Locale build();
   @$mustCallSuper
   @override
