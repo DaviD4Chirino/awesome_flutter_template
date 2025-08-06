@@ -21,7 +21,7 @@ class LocalStorage {
     await pref!.setString(key, value);
   }
 
-  static Future<String?> getString(String key) async {
+  static String? getString(String key) {
     hasBeenInitialized();
     return pref!.getString(key);
   }
@@ -31,7 +31,7 @@ class LocalStorage {
     await pref!.setBool(key, value);
   }
 
-  static Future<bool?> getBool(String key) async {
+  static bool? getBool(String key) {
     hasBeenInitialized();
     return pref!.getBool(key);
   }
@@ -41,7 +41,7 @@ class LocalStorage {
     await pref!.setInt(key, value);
   }
 
-  static Future<int?> getInt(String key) async {
+  static int? getInt(String key) {
     hasBeenInitialized();
     return pref!.getInt(key);
   }
@@ -51,7 +51,7 @@ class LocalStorage {
     await pref!.setDouble(key, value);
   }
 
-  static Future<double?> getDouble(String key) async {
+  static double? getDouble(String key) {
     hasBeenInitialized();
     return pref!.getDouble(key);
   }
@@ -64,7 +64,7 @@ class LocalStorage {
     await pref!.setStringList(key, value);
   }
 
-  static Future<List<String>?> getStringList(String key) async {
+  static List<String>? getStringList(String key) {
     hasBeenInitialized();
     return pref!.getStringList(key);
   }
@@ -79,7 +79,7 @@ class LocalStorage {
     await pref!.clear();
   }
 
-  static Future<bool> containsKey(String key) async {
+  static bool containsKey(String key) {
     hasBeenInitialized();
     return pref!.containsKey(key);
   }

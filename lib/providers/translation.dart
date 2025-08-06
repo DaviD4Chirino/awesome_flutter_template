@@ -19,8 +19,8 @@ class TranslationNotifier extends _$TranslationNotifier {
     );
   }
 
-  Future<void> init() async {
-    String? savedCode = await LocalStorage.getString("language");
+  void init() {
+    String? savedCode = getLanguageCode();
     // Presumably, the build makes sure its not null
     if (savedCode == null) {
       state = AppLocalizations.supportedLocales.firstWhere(
@@ -45,7 +45,7 @@ class TranslationNotifier extends _$TranslationNotifier {
     return LocalStorage.setString("language", code);
   }
 
-  Future<String?> getLanguageCode() {
+  String? getLanguageCode() {
     return LocalStorage.getString("language");
   }
 }

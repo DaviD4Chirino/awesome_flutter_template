@@ -39,7 +39,7 @@ final class TranslationNotifierProvider
 }
 
 String _$translationNotifierHash() =>
-    r'1d0912cc0e83330d8839df70b217ae7d7e14d37c';
+    r'4c873a0de7aa6a71d195138c1f8fac64499cc8af';
 
 abstract class _$TranslationNotifier extends $Notifier<Locale> {
   Locale build();
