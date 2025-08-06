@@ -16,13 +16,20 @@ class ThemeModeSwitchAtom extends ConsumerWidget {
 
     var t = AppLocalizations.of(context);
     return ListTile(
-      title: Text(t.themeModeTitle),
-      leading: const Icon(Icons.dark_mode),
+      title: Text(
+        t.themeModeTitle,
+      ),
+      subtitle: Text(
+        isLight ? t.changeToDarkMode : t.changeToLightMode,
+      ),
+      leading: isLight
+          ? Icon(Icons.dark_mode_outlined)
+          : Icon(Icons.light_mode_outlined),
+      onTap: () => themeModeNotifier.setThemeMode(!isLight),
       trailing: Switch(
         value: isLight,
-        onChanged: (value) {
-          themeModeNotifier.setThemeMode(value);
-        },
+        onChanged: (value) =>
+            themeModeNotifier.setThemeMode(value),
       ),
     );
   }

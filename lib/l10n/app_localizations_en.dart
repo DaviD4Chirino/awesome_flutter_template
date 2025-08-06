@@ -21,6 +21,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeModeTitle => 'Theme mode';
 
   @override
+  String get changeToDarkMode => 'Change to dark mode';
+
+  @override
+  String get changeToLightMode => 'Change to light mode';
+
+  @override
   String get languageSwitcherTitle => 'Language';
 
   @override

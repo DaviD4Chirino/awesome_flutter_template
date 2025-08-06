@@ -124,6 +124,18 @@ abstract class AppLocalizations {
   /// **'Theme mode'**
   String get themeModeTitle;
 
+  /// No description provided for @changeToDarkMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to dark mode'**
+  String get changeToDarkMode;
+
+  /// No description provided for @changeToLightMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Change to light mode'**
+  String get changeToLightMode;
+
   /// No description provided for @languageSwitcherTitle.
   ///
   /// In en, this message translates to:
