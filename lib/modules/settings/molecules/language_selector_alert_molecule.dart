@@ -1,6 +1,7 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/providers/translation.dart';
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
+import 'package:awesome_flutter_template/tokens/utils/atoms/localized.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -34,7 +35,12 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
             selected: currentLocale == locale,
             leading:
                 LocaleCodeAtom(currentLocale.toLanguageTag()),
-            title: title(context, currentLocale),
+            title: Localized(
+              locale: currentLocale,
+              builder: (context) => Text(
+                AppLocalizations.of(context).languageTitle,
+              ),
+            ),
             onTap: onTap,
           );
         },

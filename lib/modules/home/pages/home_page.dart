@@ -10,23 +10,23 @@ class HomePage extends HookWidget {
   Widget build(BuildContext context) {
     final counter = useState(0);
     AppLocalizations t = AppLocalizations.of(context);
+
     return Scaffold(
       appBar: AppBar(
         title: Text(t.homeTitle),
         actions: [
           IconButton(
-            onPressed: () {
-              Navigator.pushNamed(context, AppRoutes.settings);
-            },
+            onPressed: () =>
+                Navigator.pushNamed(context, AppRoutes.settings),
             icon: const Icon(Icons.settings),
           ),
         ],
       ),
-      body: Center(child: Text("Counter: ${counter.value}")),
       floatingActionButton: FloatingActionButton(
         onPressed: () => counter.value++,
         child: const Icon(Icons.add),
       ),
+      body: Center(child: Text("Counter: ${counter.value}")),
     );
   }
 }
