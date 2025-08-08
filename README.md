@@ -10,6 +10,11 @@ This project is a starting point for a Flutter application.
 
 This project uses a features approach, so the folder structure is as follows:
 
-### Installation
+### Commands
+This part is controlled by [rename](https://pub.dev/packages/rename) package
+* To rename the app name, run `dart pub global run rename setAppName --value [newAppName]`
+* To change the id of the app, run `dart pub global run rename setBundleId --value [newAppId]`
 
-1.
+* To create the splash screen run `dart run flutter_native_splash:create --path=flutter_native_splash.yaml`
+
+* And this is convenient to run the build command, run `dart run build_runner build`
