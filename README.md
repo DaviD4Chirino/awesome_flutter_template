@@ -17,4 +17,6 @@ This part is controlled by [rename](https://pub.dev/packages/rename) package
 
 * To create the splash screen run `dart run flutter_native_splash:create --path=flutter_native_splash.yaml`
 
+* To make the launcher icon run `dart run flutter_launcher_icons:main`
+
 * And this is convenient to run the build command, run `dart run build_runner build`
