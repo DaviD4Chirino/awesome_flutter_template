@@ -2,7 +2,15 @@
 
 This is a private template for myself, DaviD4Chirino, if you stumble upon this, i will try to explain why i use these packages.
 
-### Packages used
+## Getting Started
+
+* press the green button to use as a template or clone the repository
+* run `flutter pub get`
+* run `flutter pub run build_runner build`
+
+And then run on your device, you should see a simple counter using hooks
+
+## Packages used
 
 * Riverpod
 * Hooks
@@ -18,9 +26,7 @@ This is a private template for myself, DaviD4Chirino, if you stumble upon this, 
 * Shared preferences
 * Flutter Svg
 
-
-
-### Folder structure
+## Folder structure
 
 This project uses a atomic approach, that means that every feature the app has is considered a module, and each module can have its atoms, molecules, organisms, pages, etc.
 - lib
@@ -32,23 +38,22 @@ This project uses a atomic approach, that means that every feature the app has i
       - pages (also known as screens, the widget for the user to interact with)
       - templates (a reusable organism/molecule to put things in specific places)
 
-### Features
+## Features
 
 * Easy to change the app name, icons, id, splash screen, etc. Go to the [commands](#commands) section
 * Dark and light mode courtesy of [Flex Color scheme](https://pub.dev/packages/flex_color_scheme)
 * Localizations with [l10n](https://pub.dev/packages/l10n) and [intl](https://pub.dev/packages/intl)
 
 
+### Providers
 
-#### Providers
-
-##### Translation
+#### Translation
 
 Simple provider that, on build, will check if the user has a language saved in the shared preferences, if not, it will try to use the system language, it it fails, it will use english as the default language.
 
 The main function is called `translate(String code)` (if the code is not valid, or it not supported, it will use english), and it will change the language to the one specified in the parameter.
 
-##### Theme
+#### Theme
 
 Simple provider that will change the theme based on the theme mode saved in the shared preferences, if not, it will use the system theme.
 
