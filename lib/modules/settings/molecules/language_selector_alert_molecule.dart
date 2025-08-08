@@ -12,14 +12,32 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final translationNotifier =
         ref.read(translationNotifierProvider.notifier);
-    final locale = ref.watch(translationNotifierProvider);
+    final currentLocale = ref.watch(translationNotifierProvider);
 
-    return AlertDialog(
+    return SimpleDialog(
       title: Text(
         AppLocalizations.of(context).languageSelectorTitle,
       ),
-      content: ListView.builder(
-        shrinkWrap: true,
+      children: AppLocalizations.supportedLocales.map((locale) {
+        void onTap() {
+          translationNotifier.translate(locale.toLanguageTag());
+          Navigator.of(context).pop();
+        }
+
+        return ListTile(
+          selected: locale == currentLocale,
+          leading: LocaleCodeAtom(locale.toLanguageTag()),
+          title: Localized(
+            locale: locale,
+            builder: (context) => Text(
+              AppLocalizations.of(context).languageTitle,
+            ),
+          ),
+          onTap: onTap,
+        );
+      }).toList(),
+
+      /* content: ListView.builder(
         itemCount: AppLocalizations.supportedLocales.length,
         itemBuilder: (context, index) {
           final currentLocale =
@@ -44,7 +62,7 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
             onTap: onTap,
           );
         },
-      ),
+      ), */
     );
   }
 
