@@ -23,6 +23,7 @@ dependencies:
   shared_preferences: ^2.5.3
   flutter_native_splash: ^2.4.6
   flutter_launcher_icons: ^0.14.4
+  flutter_layout_grid: ^2.0.8
 
 dev_dependencies:
   flutter_test:
