@@ -5,16 +5,25 @@ import 'package:awesome_flutter_template/tokens/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'generated/translation.g.dart';
+part 'generated/translation_provider.g.dart';
 
 @Riverpod(keepAlive: true)
 class TranslationNotifier extends _$TranslationNotifier {
   @override
   Locale build() {
-    /// Get the language code from the device
+    String? savedCode = getLanguageCode();
+
+    if (savedCode != null) {
+      return AppLocalizations.supportedLocales.firstWhere(
+        (element) => element.toLanguageTag() == savedCode,
+        orElse: () => AppLocalizations.supportedLocales.first,
+      );
+    }
+
     return AppLocalizations.supportedLocales.firstWhere(
       (element) =>
-          element.toLanguageTag() == Platform.localeName,
+          element.toLanguageTag() ==
+          Platform.localeName.split("_").first,
       orElse: () => AppLocalizations.supportedLocales.first,
     );
   }

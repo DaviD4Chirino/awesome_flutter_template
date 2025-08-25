@@ -1,6 +1,6 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
-import 'package:awesome_flutter_template/providers/theme_mode.dart';
-import 'package:awesome_flutter_template/providers/translation.dart';
+import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
+import 'package:awesome_flutter_template/providers/translation_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
