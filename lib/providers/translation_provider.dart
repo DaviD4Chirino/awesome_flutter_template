@@ -28,19 +28,6 @@ class TranslationNotifier extends _$TranslationNotifier {
     );
   }
 
-  void init() {
-    String? savedCode = getLanguageCode();
-    // Presumably, the build makes sure its not null
-    if (savedCode == null) {
-      state = AppLocalizations.supportedLocales.firstWhere(
-        (element) => element.toLanguageTag() == 'en',
-        orElse: () => AppLocalizations.supportedLocales.first,
-      );
-      return;
-    }
-    translate(savedCode);
-  }
-
   void translate(String code) {
     final locale = AppLocalizations.supportedLocales.firstWhere(
       (element) => element.toLanguageTag() == code,

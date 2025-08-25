@@ -36,33 +36,6 @@ class LanguageSelectorAlertMolecule extends HookConsumerWidget {
           onTap: onTap,
         );
       }).toList(),
-
-      /* content: ListView.builder(
-        itemCount: AppLocalizations.supportedLocales.length,
-        itemBuilder: (context, index) {
-          final currentLocale =
-              AppLocalizations.supportedLocales[index];
-
-          void onTap() {
-            translationNotifier
-                .translate(currentLocale.toLanguageTag());
-            Navigator.of(context).pop();
-          }
-
-          return ListTile(
-            selected: currentLocale == locale,
-            leading:
-                LocaleCodeAtom(currentLocale.toLanguageTag()),
-            title: Localized(
-              locale: currentLocale,
-              builder: (context) => Text(
-                AppLocalizations.of(context).languageTitle,
-              ),
-            ),
-            onTap: onTap,
-          );
-        },
-      ), */
     );
   }
 
