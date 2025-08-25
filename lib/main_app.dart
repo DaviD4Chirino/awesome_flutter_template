@@ -5,6 +5,7 @@ import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:layout/layout.dart';
 
 class MainApp extends ConsumerStatefulWidget {
   const MainApp({super.key});
@@ -20,18 +21,20 @@ class _MainAppState extends ConsumerState<MainApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      localizationsDelegates:
-          AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      locale: locale,
-      title: "Awesome Flutter Template",
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      themeMode: themeModeProvider,
-      initialRoute: AppRoutes.initial,
-      routes: AppRoutes.routes,
+    return Layout(
+      child: MaterialApp(
+        localizationsDelegates:
+            AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
+        title: "Awesome Flutter Template",
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: themeModeProvider,
+        initialRoute: AppRoutes.initial,
+        routes: AppRoutes.routes,
+      ),
     );
   }
 }
