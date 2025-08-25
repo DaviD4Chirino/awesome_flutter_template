@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
-import 'package:awesome_flutter_template/tokens/local_storage.dart';
+import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
+import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -38,10 +39,13 @@ class TranslationNotifier extends _$TranslationNotifier {
   }
 
   Future saveLanguageCode(String code) async {
-    return LocalStorage.setString("language", code);
+    return LocalStorage.setString(
+      LocalStoragePaths.locale,
+      code,
+    );
   }
 
   String? getLanguageCode() {
-    return LocalStorage.getString("language");
+    return LocalStorage.getString(LocalStoragePaths.locale);
   }
 }

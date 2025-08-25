@@ -2,10 +2,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class LocalStorage {
   static SharedPreferences? pref;
-  static String test = "";
 
   static Future<void> init() async {
-    test = "x";
     pref = await SharedPreferences.getInstance();
   }
 
@@ -16,9 +14,9 @@ class LocalStorage {
     );
   }
 
-  static Future<void> setString(String key, String value) async {
+  static Future<bool> setString(String key, String value) async {
     hasBeenInitialized();
-    await pref!.setString(key, value);
+    return pref!.setString(key, value);
   }
 
   static String? getString(String key) {
@@ -26,9 +24,9 @@ class LocalStorage {
     return pref!.getString(key);
   }
 
-  static Future<void> setBool(String key, bool value) async {
+  static Future<bool> setBool(String key, bool value) async {
     hasBeenInitialized();
-    await pref!.setBool(key, value);
+    return pref!.setBool(key, value);
   }
 
   static bool? getBool(String key) {
@@ -36,9 +34,9 @@ class LocalStorage {
     return pref!.getBool(key);
   }
 
-  static Future<void> setInt(String key, int value) async {
+  static Future<bool> setInt(String key, int value) async {
     hasBeenInitialized();
-    await pref!.setInt(key, value);
+    return pref!.setInt(key, value);
   }
 
   static int? getInt(String key) {
@@ -46,9 +44,9 @@ class LocalStorage {
     return pref!.getInt(key);
   }
 
-  static Future<void> setDouble(String key, double value) async {
+  static Future<bool> setDouble(String key, double value) async {
     hasBeenInitialized();
-    await pref!.setDouble(key, value);
+    return pref!.setDouble(key, value);
   }
 
   static double? getDouble(String key) {
@@ -56,12 +54,12 @@ class LocalStorage {
     return pref!.getDouble(key);
   }
 
-  static Future<void> setStringList(
+  static Future<bool> setStringList(
     String key,
     List<String> value,
   ) async {
     hasBeenInitialized();
-    await pref!.setStringList(key, value);
+    return pref!.setStringList(key, value);
   }
 
   static List<String>? getStringList(String key) {
@@ -69,18 +67,28 @@ class LocalStorage {
     return pref!.getStringList(key);
   }
 
-  static Future<void> remove(String key) async {
+  static Future<bool> remove(String key) async {
     hasBeenInitialized();
-    await pref!.remove(key);
+    return pref!.remove(key);
   }
 
-  static Future<void> clear() async {
+  static Future<bool> clear() async {
     hasBeenInitialized();
-    await pref!.clear();
+    return pref!.clear();
   }
 
   static bool containsKey(String key) {
     hasBeenInitialized();
     return pref!.containsKey(key);
+  }
+
+  static Future<void> containsKeyInAll(List<String> keys) async {
+    hasBeenInitialized();
+    return pref!.reload();
+  }
+
+  static Future<Object?> get(String key) async {
+    hasBeenInitialized();
+    return pref!.get(key);
   }
 }

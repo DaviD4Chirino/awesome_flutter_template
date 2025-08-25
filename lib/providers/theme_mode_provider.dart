@@ -1,4 +1,5 @@
-import 'package:awesome_flutter_template/tokens/local_storage.dart';
+import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
+import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage_paths.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -10,14 +11,17 @@ part 'generated/theme_mode_provider.g.dart';
 class ThemeModeNotifier extends _$ThemeModeNotifier {
   @override
   ThemeMode build() {
-    if (LocalStorage.getBool("theme-mode") == null) {
-      return SchedulerBinding.instance.platformDispatcher
+    if (LocalStorage.getBool(LocalStoragePaths.themeMode) ==
+        null) {
+      return SchedulerBinding
+                  .instance
+                  .platformDispatcher
                   .platformBrightness ==
               Brightness.dark
           ? ThemeMode.dark
           : ThemeMode.light;
     } else {
-      return LocalStorage.getBool("theme-mode")!
+      return LocalStorage.getBool(LocalStoragePaths.themeMode)!
           ? ThemeMode.light
           : ThemeMode.dark;
     }
@@ -34,20 +38,20 @@ class ThemeModeNotifier extends _$ThemeModeNotifier {
   void setDark() {
     state = ThemeMode.dark;
     _setStatusBarColor();
-    LocalStorage.setBool("theme-mode", false);
+    LocalStorage.setBool(LocalStoragePaths.themeMode, false);
   }
 
   void setLight() {
     state = ThemeMode.light;
     _setStatusBarColor();
-    LocalStorage.setBool("theme-mode", true);
+    LocalStorage.setBool(LocalStoragePaths.themeMode, true);
   }
 
   void _setStatusBarColor() {
     SystemUiOverlayStyle brightness =
         state == ThemeMode.light || state == ThemeMode.system
-            ? SystemUiOverlayStyle.dark
-            : SystemUiOverlayStyle.light;
+        ? SystemUiOverlayStyle.dark
+        : SystemUiOverlayStyle.light;
 
     SystemChrome.setSystemUIOverlayStyle(brightness);
   }
