@@ -1,54 +1,55 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'theme_mode.dart';
+part of '../translation.dart';
 
 // **************************************************************************
 // RiverpodGenerator
 // **************************************************************************
 
-@ProviderFor(ThemeModeNotifier)
-const themeModeNotifierProvider = ThemeModeNotifierProvider._();
+@ProviderFor(TranslationNotifier)
+const translationNotifierProvider = TranslationNotifierProvider._();
 
-final class ThemeModeNotifierProvider
-    extends $NotifierProvider<ThemeModeNotifier, ThemeMode> {
-  const ThemeModeNotifierProvider._()
+final class TranslationNotifierProvider
+    extends $NotifierProvider<TranslationNotifier, Locale> {
+  const TranslationNotifierProvider._()
       : super(
           from: null,
           argument: null,
           retry: null,
-          name: r'themeModeNotifierProvider',
+          name: r'translationNotifierProvider',
           isAutoDispose: false,
           dependencies: null,
           $allTransitiveDependencies: null,
         );
 
   @override
-  String debugGetCreateSourceHash() => _$themeModeNotifierHash();
+  String debugGetCreateSourceHash() => _$translationNotifierHash();
 
   @$internal
   @override
-  ThemeModeNotifier create() => ThemeModeNotifier();
+  TranslationNotifier create() => TranslationNotifier();
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(ThemeMode value) {
+  Override overrideWithValue(Locale value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<ThemeMode>(value),
+      providerOverride: $SyncValueProvider<Locale>(value),
     );
   }
 }
 
-String _$themeModeNotifierHash() => r'b64e20dd37e2a6e854359cd0a96e64c76f448b3e';
+String _$translationNotifierHash() =>
+    r'4c873a0de7aa6a71d195138c1f8fac64499cc8af';
 
-abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
-  ThemeMode build();
+abstract class _$TranslationNotifier extends $Notifier<Locale> {
+  Locale build();
   @$mustCallSuper
   @override
   void runBuild() {
     final created = build();
-    final ref = this.ref as $Ref<ThemeMode, ThemeMode>;
+    final ref = this.ref as $Ref<Locale, Locale>;
     final element = ref.element as $ClassProviderElement<
-        AnyNotifier<ThemeMode, ThemeMode>, ThemeMode, Object?, Object?>;
+        AnyNotifier<Locale, Locale>, Locale, Object?, Object?>;
     element.handleValue(ref, created);
   }
 }

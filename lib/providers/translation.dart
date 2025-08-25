@@ -5,7 +5,7 @@ import 'package:awesome_flutter_template/tokens/local_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'translation.g.dart';
+part 'generated/translation.g.dart';
 
 @Riverpod(keepAlive: true)
 class TranslationNotifier extends _$TranslationNotifier {
