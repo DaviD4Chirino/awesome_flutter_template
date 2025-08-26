@@ -27,6 +27,7 @@ dependencies:
   freezed_annotation: ^3.1.0
   json_annotation: ^4.9.0
   google_fonts: ^6.3.0
+  flutter_translate: ^3.1.0
 
 dev_dependencies:
   flutter_test:
@@ -50,3 +51,4 @@ flutter:
     - assets/icons/logo/logo-extended.png
     - assets/icons/logo/logo-dark.png
     - assets/icons/logo/logo-extended-dark.png
+    - assets/i18n/

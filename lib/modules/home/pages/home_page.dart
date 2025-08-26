@@ -1,6 +1,7 @@
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 
 class HomePage extends HookWidget {
   const HomePage({super.key});
@@ -8,11 +9,12 @@ class HomePage extends HookWidget {
   @override
   Widget build(BuildContext context) {
     final counter = useState(0);
+
     // AppLocalizations t = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
-        title: Text("Home"),
+        title: Text(translate("home.appBar.title")),
         actions: [
           IconButton(
             onPressed: () =>

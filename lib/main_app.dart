@@ -1,8 +1,9 @@
-import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:layout/layout.dart';
 
@@ -20,19 +21,31 @@ class _MainAppState extends ConsumerState<MainApp> {
 
   @override
   Widget build(BuildContext context) {
-    return Layout(
-      child: MaterialApp(
-        localizationsDelegates:
-            AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        // locale: locale,
-        title: "Awesome Flutter Template",
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        darkTheme: AppTheme.dark,
-        themeMode: themeModeProvider,
-        initialRoute: AppRoutes.initial,
-        routes: AppRoutes.routes,
+    var localizationDelegate = LocalizedApp.of(context).delegate;
+
+    return LocalizationProvider(
+      state: LocalizationProvider.of(context).state,
+      child: Layout(
+        child: MaterialApp(
+          title: "Awesome Flutter Template",
+          debugShowCheckedModeBanner: false,
+
+          theme: AppTheme.light,
+          darkTheme: AppTheme.dark,
+          themeMode: themeModeProvider,
+
+          initialRoute: AppRoutes.initial,
+          routes: AppRoutes.routes,
+
+          localizationsDelegates: [
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            localizationDelegate,
+          ],
+          supportedLocales:
+              localizationDelegate.supportedLocales,
+          locale: localizationDelegate.currentLocale,
+        ),
       ),
     );
   }

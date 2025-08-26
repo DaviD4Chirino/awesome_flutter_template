@@ -1,0 +1,17 @@
+{
+  "home": {
+    "appBar": {
+      "title": "Inicio"
+    }
+  },
+  "settings": {
+    "title": "Configuración",
+    "themeModeSwitch": {
+      "title": "Cambiar Tema",
+      "subtitle": {
+        "lightToDart": "Cambiar a modo oscuro",
+        "darkToLight": "Cambiar a modo claro"
+      }
+    }
+  }
+}
