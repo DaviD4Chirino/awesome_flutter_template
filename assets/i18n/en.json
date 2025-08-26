@@ -1,4 +1,9 @@
 {
+  "title": "English",
+  "languages": {
+    "en": "English",
+    "es": "Spanish"
+  },
   "home": {
     "appBar": {
       "title": "Home"
@@ -12,6 +17,13 @@
         "lightToDart": "Switch to dark mode",
         "darkToLight": "Switch to light mode"
       }
+    },
+    "languageSwitcher": {
+      "title": "Change the language",
+      "subtitle": "Select the language you want to use"
+    },
+    "languageSelector": {
+      "title": "Select language"
     }
   }
 }

@@ -9,8 +9,6 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   var delegate = await LocalizationDelegate.create(
-    /// In my case should be Spanish
-    /// apparently not
     fallbackLocale: Platform.localeName.split("_").first,
     supportedLocales: ["en", "es"],
   );

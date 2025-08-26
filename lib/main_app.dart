@@ -40,6 +40,8 @@ class _MainAppState extends ConsumerState<MainApp> {
           localizationsDelegates: [
             GlobalMaterialLocalizations.delegate,
             GlobalWidgetsLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
             localizationDelegate,
           ],
           supportedLocales:

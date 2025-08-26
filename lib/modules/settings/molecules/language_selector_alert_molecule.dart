@@ -1,58 +1,72 @@
+import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
 import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 
-class LanguageSelectorAlertMolecule extends HookConsumerWidget {
+class LanguageSelectorAlertMolecule extends StatelessWidget {
   const LanguageSelectorAlertMolecule({super.key});
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Container();
+  Widget build(BuildContext context) {
+    var localizationDelegate = LocalizedApp.of(context).delegate;
+
+    return SimpleDialog(
+      title: Text(translate("settings.languageSelector.title")),
+      children: localizationDelegate.supportedLocales.map((
+        locale,
+      ) {
+        localizationDelegate.changeLocale(locale);
+        var languageTag = locale.toLanguageTag();
+        return ListTile(
+          onTap: () async {
+            changeLocale(context, languageTag);
+          },
+          leading: LocaleCodeAtom(languageTag),
+          title: Text(
+            translate("languages.$languageTag"),
+            locale: locale,
+          ),
+        );
+      }).toList(),
+
+      /* [
+        ListTile(
+          leading: LocaleCodeAtom("en"),
+          title: Text(translate("languages.en")),
+          onTap: () async {
+            changeLocale(context, "en");
+          },
+        ),
+        ListTile(
+          leading: LocaleCodeAtom("es"),
+          title: Text(translate("languages.es")),
+          onTap: () async {
+            changeLocale(context, "es");
+          },
+        ),
+      ], */
+
+      /* localizationDelegate.supportedLocales.map((
+        locale,
+      ) {
+        void onTap() async {
+          await localizationDelegate.changeLocale(locale);
+          Navigator.of(context).pop();
+        }
+
+        return ListTile(
+          selected:
+              locale.toLanguageTag() ==
+              localizationDelegate.currentLocale.toLanguageTag(),
+          leading: LocaleCodeAtom(locale.toLanguageTag()),
+          title: Text(
+            translate(
+              "languages.${locale.toLanguageTag().split("_").first}",
+            ),
+          ),
+
+          onTap: onTap,
+        );
+      }).toList(),
+    ) */
+    );
   }
-
-  // @override
-  // Widget build(BuildContext context, WidgetRef ref) {
-  //   final translationNotifier = ref.read(
-  //     translationNotifierProvider.notifier,
-  //   );
-  //   final currentLocale = ref.watch(translationNotifierProvider);
-
-  //   return SimpleDialog(
-  //     title: Text(
-  //       AppLocalizations.of(context).languageSelectorTitle,
-  //     ),
-  //     children: AppLocalizations.supportedLocales.map((locale) {
-  //       void onTap() {
-  //         translationNotifier.translate(locale.toLanguageTag());
-  //         Navigator.of(context).pop();
-  //       }
-
-  //       return ListTile(
-  //         selected: locale == currentLocale,
-  //         leading: LocaleCodeAtom(locale.toLanguageTag()),
-  //         title: Localized(
-  //           locale: locale,
-  //           builder: (context) =>
-  //               Text(AppLocalizations.of(context).languageTitle),
-  //         ),
-  //         onTap: onTap,
-  //       );
-  //     }).toList(),
-  //   );
-  // }
-
-  // Localizations title(
-  //   BuildContext context,
-  //   Locale currentLocale,
-  // ) {
-  //   return Localizations.override(
-  //     context: context,
-  //     locale: currentLocale,
-  //     child: Builder(
-  //       builder: (context) {
-  //         return Text(
-  //           AppLocalizations.of(context).languageTitle,
-  //         );
-  //       },
-  //     ),
-  //   );
-  // }
 }

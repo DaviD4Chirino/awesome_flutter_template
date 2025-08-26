@@ -1,4 +1,9 @@
 {
+  "title": "Español",
+  "languages": {
+    "en": "Inglés",
+    "es": "Español"
+  },
   "home": {
     "appBar": {
       "title": "Inicio"
@@ -12,6 +17,13 @@
         "lightToDart": "Cambiar a modo oscuro",
         "darkToLight": "Cambiar a modo claro"
       }
+    },
+    "languageSwitcher": {
+      "title": "Cambiar idioma",
+      "subtitle": "Seleccionar el idioma que desea usar"
+    },
+    "languageSelector": {
+      "title": "Seleccionar idioma"
     }
   }
 }
