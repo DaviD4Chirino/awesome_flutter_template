@@ -12,15 +12,15 @@ const themeModeNotifierProvider = ThemeModeNotifierProvider._();
 final class ThemeModeNotifierProvider
     extends $NotifierProvider<ThemeModeNotifier, ThemeMode> {
   const ThemeModeNotifierProvider._()
-      : super(
-          from: null,
-          argument: null,
-          retry: null,
-          name: r'themeModeNotifierProvider',
-          isAutoDispose: false,
-          dependencies: null,
-          $allTransitiveDependencies: null,
-        );
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'themeModeNotifierProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
   String debugGetCreateSourceHash() => _$themeModeNotifierHash();
@@ -38,7 +38,7 @@ final class ThemeModeNotifierProvider
   }
 }
 
-String _$themeModeNotifierHash() => r'b64e20dd37e2a6e854359cd0a96e64c76f448b3e';
+String _$themeModeNotifierHash() => r'ce613cbd20b8b9c3fb75eacb62ef854ca8bdbb55';
 
 abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
   ThemeMode build();
@@ -47,8 +47,14 @@ abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
   void runBuild() {
     final created = build();
     final ref = this.ref as $Ref<ThemeMode, ThemeMode>;
-    final element = ref.element as $ClassProviderElement<
-        AnyNotifier<ThemeMode, ThemeMode>, ThemeMode, Object?, Object?>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<ThemeMode, ThemeMode>,
+              ThemeMode,
+              Object?,
+              Object?
+            >;
     element.handleValue(ref, created);
   }
 }

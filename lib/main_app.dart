@@ -1,6 +1,5 @@
 import 'package:awesome_flutter_template/l10n/app_localizations.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
-import 'package:awesome_flutter_template/providers/translation_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
@@ -15,7 +14,7 @@ class MainApp extends ConsumerStatefulWidget {
 }
 
 class _MainAppState extends ConsumerState<MainApp> {
-  Locale get locale => ref.watch(translationNotifierProvider);
+  // Locale get locale => ref.watch(translationNotifierProvider);
   ThemeMode get themeModeProvider =>
       ref.watch(themeModeNotifierProvider);
 
@@ -26,7 +25,7 @@ class _MainAppState extends ConsumerState<MainApp> {
         localizationsDelegates:
             AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
-        locale: locale,
+        // locale: locale,
         title: "Awesome Flutter Template",
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,

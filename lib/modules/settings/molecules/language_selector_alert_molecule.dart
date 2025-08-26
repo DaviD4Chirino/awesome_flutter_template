@@ -1,58 +1,58 @@
-import 'package:awesome_flutter_template/l10n/app_localizations.dart';
-import 'package:awesome_flutter_template/providers/translation_provider.dart';
-import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
-import 'package:awesome_flutter_template/tokens/utils/atoms/localized.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
 class LanguageSelectorAlertMolecule extends HookConsumerWidget {
   const LanguageSelectorAlertMolecule({super.key});
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final translationNotifier =
-        ref.read(translationNotifierProvider.notifier);
-    final currentLocale = ref.watch(translationNotifierProvider);
-
-    return SimpleDialog(
-      title: Text(
-        AppLocalizations.of(context).languageSelectorTitle,
-      ),
-      children: AppLocalizations.supportedLocales.map((locale) {
-        void onTap() {
-          translationNotifier.translate(locale.toLanguageTag());
-          Navigator.of(context).pop();
-        }
-
-        return ListTile(
-          selected: locale == currentLocale,
-          leading: LocaleCodeAtom(locale.toLanguageTag()),
-          title: Localized(
-            locale: locale,
-            builder: (context) => Text(
-              AppLocalizations.of(context).languageTitle,
-            ),
-          ),
-          onTap: onTap,
-        );
-      }).toList(),
-    );
+    return Container();
   }
 
-  Localizations title(
-    BuildContext context,
-    Locale currentLocale,
-  ) {
-    return Localizations.override(
-      context: context,
-      locale: currentLocale,
-      child: Builder(
-        builder: (context) {
-          return Text(
-            AppLocalizations.of(context).languageTitle,
-          );
-        },
-      ),
-    );
-  }
+  // @override
+  // Widget build(BuildContext context, WidgetRef ref) {
+  //   final translationNotifier = ref.read(
+  //     translationNotifierProvider.notifier,
+  //   );
+  //   final currentLocale = ref.watch(translationNotifierProvider);
+
+  //   return SimpleDialog(
+  //     title: Text(
+  //       AppLocalizations.of(context).languageSelectorTitle,
+  //     ),
+  //     children: AppLocalizations.supportedLocales.map((locale) {
+  //       void onTap() {
+  //         translationNotifier.translate(locale.toLanguageTag());
+  //         Navigator.of(context).pop();
+  //       }
+
+  //       return ListTile(
+  //         selected: locale == currentLocale,
+  //         leading: LocaleCodeAtom(locale.toLanguageTag()),
+  //         title: Localized(
+  //           locale: locale,
+  //           builder: (context) =>
+  //               Text(AppLocalizations.of(context).languageTitle),
+  //         ),
+  //         onTap: onTap,
+  //       );
+  //     }).toList(),
+  //   );
+  // }
+
+  // Localizations title(
+  //   BuildContext context,
+  //   Locale currentLocale,
+  // ) {
+  //   return Localizations.override(
+  //     context: context,
+  //     locale: currentLocale,
+  //     child: Builder(
+  //       builder: (context) {
+  //         return Text(
+  //           AppLocalizations.of(context).languageTitle,
+  //         );
+  //       },
+  //     ),
+  //   );
+  // }
 }
