@@ -1,6 +1,11 @@
 targets:
   $default:
     builders:
+      slang_build_runner:
+        options:
+          output_directory: lib/i18n
+          translate_var: strings
+
       source_gen|combining_builder:
         generate_for:
           - lib/**.dart

@@ -1,3 +1,4 @@
+import 'package:awesome_flutter_template/gen/strings.g.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
@@ -34,6 +35,13 @@ class _MainAppState extends ConsumerState<MainApp> {
 
         initialRoute: AppRoutes.initial,
         routes: AppRoutes.routes,
+
+        locale: TranslationProvider.of(
+          context,
+        ).flutterLocale, // use provider
+        supportedLocales: AppLocaleUtils.supportedLocales,
+        localizationsDelegates:
+            GlobalMaterialLocalizations.delegates,
 
         // localizationsDelegates: [
         //   GlobalMaterialLocalizations.delegate,

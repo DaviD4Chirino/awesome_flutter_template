@@ -7,11 +7,15 @@ import 'package:hooks_riverpod/hooks_riverpod.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  runApp(ProviderScope(child: const MainApp()));
-  LocaleSettings.useDeviceLocale();
   await initializations();
+  runApp(
+    ProviderScope(child: TranslationProvider(child: MainApp())),
+  );
 }
 
 Future<List<void>> initializations() async {
-  return Future.wait([LocalStorage.init()]);
+  return Future.wait([
+    LocalStorage.init(),
+    LocaleSettings.useDeviceLocale(),
+  ]);
 }
