@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/i18n/strings.g.dart';
+import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/main_app.dart';
 import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
 import 'package:flutter/material.dart';

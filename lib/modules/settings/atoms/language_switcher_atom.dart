@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/i18n/strings.g.dart';
+import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/molecules/language_selector_alert_molecule.dart';
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
 import 'package:flutter/material.dart';
@@ -14,16 +14,16 @@ class LanguageSwitcherAtom extends HookConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    var t = strings.settings.languageSwitcher;
+    var t = strings.modules.settings;
     return ListTile(
-      title: Text(t.title),
+      title: Text(t.languageSwitcher.title),
       leading: const Icon(Icons.translate),
       trailing: LocaleCodeAtom(
         TranslationProvider.of(
           context,
         ).flutterLocale.toLanguageTag(),
       ),
-      subtitle: Text(t.subtitle),
+      subtitle: Text(t.languageSwitcher.subtitle),
       onTap: () {
         showDialog(
           context: context,

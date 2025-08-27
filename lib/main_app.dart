@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/i18n/strings.g.dart';
+import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';

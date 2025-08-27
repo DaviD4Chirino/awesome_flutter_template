@@ -3,8 +3,11 @@ targets:
     builders:
       slang_build_runner:
         options:
-          output_directory: lib/i18n
+          output_directory: lib/i18n/gen
+          input_directory: lib/i18n
+          input_file_pattern: .i18n.json
           translate_var: strings
+          output_file_name: strings.g.dart
 
       source_gen|combining_builder:
         generate_for:
