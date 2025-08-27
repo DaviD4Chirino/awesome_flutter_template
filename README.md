@@ -22,8 +22,7 @@ And then run on your device, you should see a simple counter using hooks
 * Flutter launcher icons
   *  look at the `flutter_launcher_icons.yaml` to start modifying
 * Flex Color scheme
-* l10n and itnl
-  * look at the `l10n.yaml` to start modifying
+* slang (for localization)
 * Shared preferences
 * Flutter Svg
 
@@ -48,12 +47,6 @@ This project uses a atomic approach, that means that every feature the app has i
 
 
 ### Providers
-
-#### Translation
-
-Simple provider that, on build, will check if the user has a language saved in the shared preferences, if not, it will try to use the system language, it it fails, it will use english as the default language.
-
-The main function is called `translate(String code)` (if the code is not valid, or it not supported, it will use english), and it will change the language to the one specified in the parameter.
 
 #### Theme
 

@@ -1,58 +1,42 @@
-import 'package:awesome_flutter_template/l10n/app_localizations.dart';
-import 'package:awesome_flutter_template/providers/translation_provider.dart';
+import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
-import 'package:awesome_flutter_template/tokens/utils/atoms/localized.dart';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
-import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 
-class LanguageSelectorAlertMolecule extends HookConsumerWidget {
+class LanguageSelectorAlertMolecule extends StatelessWidget {
   const LanguageSelectorAlertMolecule({super.key});
-
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final translationNotifier =
-        ref.read(translationNotifierProvider.notifier);
-    final currentLocale = ref.watch(translationNotifierProvider);
-
+  Widget build(BuildContext context) {
+    var t = strings.modules.settings;
     return SimpleDialog(
-      title: Text(
-        AppLocalizations.of(context).languageSelectorTitle,
-      ),
-      children: AppLocalizations.supportedLocales.map((locale) {
-        void onTap() {
-          translationNotifier.translate(locale.toLanguageTag());
-          Navigator.of(context).pop();
-        }
+      title: Text(t.title),
+      children: AppLocaleUtils.supportedLocales.map((locale) {
+        var languageTag = locale.toLanguageTag();
+        var nativeLocaleName =
+            LocaleNamesLocalizationsDelegate
+                .nativeLocaleNames[languageTag]
+                ?.capitalize ??
+            languageTag;
+        var localizedName =
+            LocaleNames.of(
+              context,
+            )?.nameOf(languageTag)?.capitalize ??
+            languageTag;
 
         return ListTile(
-          selected: locale == currentLocale,
-          leading: LocaleCodeAtom(locale.toLanguageTag()),
-          title: Localized(
-            locale: locale,
-            builder: (context) => Text(
-              AppLocalizations.of(context).languageTitle,
-            ),
-          ),
-          onTap: onTap,
+          selected:
+              languageTag ==
+              LocaleSettings.currentLocale.languageCode,
+
+          onTap: () async {
+            LocaleSettings.setLocaleRaw(languageTag);
+            Navigator.of(context).pop();
+          },
+          leading: LocaleCodeAtom(languageTag),
+          title: Text("$nativeLocaleName ($localizedName)"),
         );
       }).toList(),
-    );
-  }
-
-  Localizations title(
-    BuildContext context,
-    Locale currentLocale,
-  ) {
-    return Localizations.override(
-      context: context,
-      locale: currentLocale,
-      child: Builder(
-        builder: (context) {
-          return Text(
-            AppLocalizations.of(context).languageTitle,
-          );
-        },
-      ),
     );
   }
 }
