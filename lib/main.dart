@@ -1,7 +1,6 @@
 import 'package:awesome_flutter_template/gen/strings.g.dart';
 import 'package:awesome_flutter_template/main_app.dart';
 import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -10,19 +9,10 @@ Future<void> main() async {
 
   await initializations();
   // LocaleSettings.useDeviceLocaleSync(); // set device locale
-  await EasyLocalization.ensureInitialized();
+  LocaleSettings.useDeviceLocale(); // and this
 
   runApp(
-    ProviderScope(
-      child: EasyLocalization(
-        supportedLocales: [Locale('en'), Locale('es')],
-        path: 'assets/translations',
-        fallbackLocale: Locale('en'),
-        assetLoader: CodegenLoader(),
-
-        child: MainApp(),
-      ),
-    ),
+    ProviderScope(child: TranslationProvider(child: MainApp())),
   );
 }
 
