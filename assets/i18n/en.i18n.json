@@ -1,0 +1,9 @@
+{
+  "name": "English",
+  "settings": {
+    "languageSwitcher": {
+      "title": "Change the language",
+      "subtitle": "Select the language you want to use"
+    }
+  }
+}

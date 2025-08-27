@@ -21,33 +21,30 @@ class _MainAppState extends ConsumerState<MainApp> {
 
   @override
   Widget build(BuildContext context) {
-    var localizationDelegate = LocalizedApp.of(context).delegate;
+    /* var localizationDelegate = LocalizedApp.of(context).delegate; */
 
-    return LocalizationProvider(
-      state: LocalizationProvider.of(context).state,
-      child: Layout(
-        child: MaterialApp(
-          title: "Awesome Flutter Template",
-          debugShowCheckedModeBanner: false,
+    return Layout(
+      child: MaterialApp(
+        title: "Awesome Flutter Template",
+        debugShowCheckedModeBanner: false,
 
-          theme: AppTheme.light,
-          darkTheme: AppTheme.dark,
-          themeMode: themeModeProvider,
+        theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        themeMode: themeModeProvider,
 
-          initialRoute: AppRoutes.initial,
-          routes: AppRoutes.routes,
+        initialRoute: AppRoutes.initial,
+        routes: AppRoutes.routes,
 
-          localizationsDelegates: [
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            localizationDelegate,
-          ],
-          supportedLocales:
-              localizationDelegate.supportedLocales,
-          locale: localizationDelegate.currentLocale,
-        ),
+        // localizationsDelegates: [
+        //   GlobalMaterialLocalizations.delegate,
+        //   GlobalWidgetsLocalizations.delegate,
+        //   GlobalMaterialLocalizations.delegate,
+        //   GlobalCupertinoLocalizations.delegate,
+        //   localizationDelegate,
+        // ],
+        // supportedLocales:
+        //     localizationDelegate.supportedLocales,
+        // locale: localizationDelegate.currentLocale,
       ),
     );
   }
