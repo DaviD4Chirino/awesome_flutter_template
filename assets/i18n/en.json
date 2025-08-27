@@ -1,5 +1,4 @@
 {
-  "title": "English",
   "languages": {
     "en": "English",
     "es": "Spanish"
@@ -9,6 +8,8 @@
       "title": "Home"
     }
   },
+  "title": "Awesome Flutter Template",
+  "name": "English",
   "settings": {
     "title": "Settings",
     "themeModeSwitch": {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 /// A widget that overrides the current locale with the given locale.
 /// Use the provided [Context] to access the current locale.
+/// NOTE: Since were using [flutter_localizations] package, we must read the json files directly
 class Localized extends StatelessWidget {
   const Localized({
     required this.locale,
@@ -29,9 +30,6 @@ class Localized extends StatelessWidget {
     required String code,
     required Widget Function(BuildContext context) builder,
   }) {
-    return Localized(
-      locale: Locale(code),
-      builder: builder,
-    );
+    return Localized(locale: Locale(code), builder: builder);
   }
 }

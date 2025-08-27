@@ -1,0 +1,93 @@
+{
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The title of the App"
+    },
+
+    "name": {
+      "type": "string",
+      "description": "The name of the language"
+    },
+    "languages": {
+      "type": "object",
+      "properties": {
+        "en": {
+          "type": "string",
+          "description": "The English translation of the name"
+        },
+        "es": {
+          "type": "string",
+          "description": "The Spanish translation of the name"
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "properties": {
+        "appBar": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          }
+        },
+        "title": {
+          "type": "string",
+          "description": "The title of the home page"
+        }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "themeModeSwitch": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "subtitle": {
+              "type": "object",
+              "properties": {
+                "lightToDart": {
+                  "type": "string"
+                },
+                "darkToLight": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "languageSwitcher": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "subtitle": {
+              "type": "string"
+            }
+          }
+        },
+
+        "languageSelector": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "minProperties": 5
+}

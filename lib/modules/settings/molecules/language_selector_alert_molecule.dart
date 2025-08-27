@@ -1,4 +1,5 @@
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
+import 'package:awesome_flutter_template/tokens/utils/atoms/localized.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_translate/flutter_translate.dart';
 
@@ -20,9 +21,18 @@ class LanguageSelectorAlertMolecule extends StatelessWidget {
             changeLocale(context, languageTag);
           },
           leading: LocaleCodeAtom(languageTag),
-          title: Text(
-            translate("languages.$languageTag"),
+          title: Localized(
             locale: locale,
+            delegates: [localizationDelegate],
+            builder: (context2) {
+              var localizationDelegate = LocalizedApp.of(
+                context2,
+              ).delegate;
+              return Text(
+                translate("title"),
+                locale: localizationDelegate.currentLocale,
+              );
+            },
           ),
         );
       }).toList(),
