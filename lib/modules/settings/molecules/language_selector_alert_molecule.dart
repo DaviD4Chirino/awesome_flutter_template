@@ -1,29 +1,17 @@
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
 import 'package:awesome_flutter_template/tokens/utils/atoms/localized.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_translate/flutter_translate.dart';
 
 class LanguageSelectorAlertMolecule extends StatelessWidget {
   const LanguageSelectorAlertMolecule({super.key});
   @override
   Widget build(BuildContext context) {
+    var localizationDelegate = LocalizedApp.of(context).delegate;
+
     return SimpleDialog(
-      title: Text("settings.languageSwitcher.title").tr(),
-      children: context.supportedLocales.map((locale) {
-        return ListTile(
-          leading: LocaleCodeAtom(locale.toLanguageTag()),
-          onTap: () {
-            context.setLocale(locale);
-          },
-          title: Localizations.override(
-            context: context,
-            locale: locale,
-            child: Text("name").tr(context: context),
-          ),
-        );
-      }).toList(),
-      /*
-      localizationDelegate.supportedLocales.map((
+      title: Text(translate("settings.languageSelector.title")),
+      children: localizationDelegate.supportedLocales.map((
         locale,
       ) {
         localizationDelegate.changeLocale(locale);
@@ -47,7 +35,7 @@ class LanguageSelectorAlertMolecule extends StatelessWidget {
             },
           ),
         );
-      }).toList(), */
+      }).toList(),
 
       /* [
         ListTile(

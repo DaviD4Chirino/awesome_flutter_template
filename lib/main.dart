@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/i18n/codegen_loader.g.dart';
+import 'package:awesome_flutter_template/gen/strings.g.dart';
 import 'package:awesome_flutter_template/main_app.dart';
 import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
 import 'package:easy_localization/easy_localization.dart';
