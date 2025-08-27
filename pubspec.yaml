@@ -28,6 +28,7 @@ dependencies:
   google_fonts: ^6.3.0
   slang: ^4.8.1
   slang_flutter: ^4.8.0
+  flutter_localized_locales: ^2.0.5
 
 dev_dependencies:
   flutter_test:

@@ -1,6 +1,8 @@
 import 'package:awesome_flutter_template/i18n/strings.g.dart';
 import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
+import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 
 class LanguageSelectorAlertMolecule extends StatelessWidget {
   const LanguageSelectorAlertMolecule({super.key});
@@ -11,13 +13,28 @@ class LanguageSelectorAlertMolecule extends StatelessWidget {
       title: Text(t.title),
       children: AppLocaleUtils.supportedLocales.map((locale) {
         var languageTag = locale.toLanguageTag();
+        var nativeLocaleName =
+            LocaleNamesLocalizationsDelegate
+                .nativeLocaleNames[languageTag]
+                ?.capitalize ??
+            strings.name;
+        var localizedName =
+            LocaleNames.of(
+              context,
+            )?.nameOf(languageTag)?.capitalize ??
+            strings.name;
 
         return ListTile(
+          selected:
+              languageTag ==
+              LocaleSettings.currentLocale.languageCode,
+
           onTap: () async {
             LocaleSettings.setLocaleRaw(languageTag);
+            Navigator.of(context).pop();
           },
           leading: LocaleCodeAtom(languageTag),
-          title: Text(strings.name),
+          title: Text("$nativeLocaleName ($localizedName)"),
         );
       }).toList(),
     );

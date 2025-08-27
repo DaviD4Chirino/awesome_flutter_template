@@ -1,9 +1,10 @@
-import 'package:awesome_flutter_template/gen/strings.g.dart';
+import 'package:awesome_flutter_template/i18n/strings.g.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
 import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
 import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:layout/layout.dart';
 
@@ -39,8 +40,10 @@ class _MainAppState extends ConsumerState<MainApp> {
           context,
         ).flutterLocale, // use provider
         supportedLocales: AppLocaleUtils.supportedLocales,
-        localizationsDelegates:
-            GlobalMaterialLocalizations.delegates,
+        localizationsDelegates: [
+          ...GlobalMaterialLocalizations.delegates,
+          LocaleNamesLocalizationsDelegate(),
+        ],
 
         // localizationsDelegates: [
         //   GlobalMaterialLocalizations.delegate,
