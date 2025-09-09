@@ -44,6 +44,7 @@ This project uses a atomic approach, that means that every feature the app has i
 * Easy to change the app name, icons, id, splash screen, etc. Go to the [commands](#commands) section
 * Dark and light mode courtesy of [Flex Color scheme](https://pub.dev/packages/flex_color_scheme)
 * Localizations with [l10n](https://pub.dev/packages/l10n) and [intl](https://pub.dev/packages/intl)
+* Run `./rename.sh` to start a whole process of setting the app name, package name and bundle id for all platforms *(that you support)*
 
 
 ### Providers
