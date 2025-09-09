@@ -44,10 +44,17 @@ appName=$(read_input "App Name: ")
 # 2. Ask for new Package Name
 echo ""
 echo "📝 Step 2: Package Name"
-echo "Please enter your NEW Android/iOS package name (applicationId)."
+echo "Please enter your NEW Android/iOS/Macos/Linux/Web/Windows package name (applicationId)."
 echo "✅ Example: com.example.basenest"
 echo "Tip: Use your domain in reverse + project name (no spaces, all lowercase)."
 packageName=$(read_input "Package Name: ")
+# 3 Ask for the App Title
+echo ""
+echo "📝 Step 3: App Title"
+echo "Please enter your NEW Android/iOS/Macos/Linux/Web/Windows App title (appName)."
+echo "✅ Example: Awesome Flutter Template"
+echo "Tip: This is not used as an identifier, but as a name for the app."
+appTitle=$(read_input "App Title: ")
 
 # 4. Update pubspec.yaml (App Name)
 echo ""
@@ -59,29 +66,36 @@ else
   echo "❌ Error: pubspec.yaml not found! Are you inside the project root?"
   exit 1
 fi
-# 5. Add environment SDK constraint if missing if missing if missing
+# 5. Add environment SDK constraint if missing
 if ! grep -q "environment:" pubspec.yaml; then
   echo "🔧 Adding environment SDK constraint (>= Dart 3.7.0)..."
   echo -e "\nenvironment:\n  sdk: '^3.7.0'" >> pubspec.yaml
 else
   echo "✅ SDK constraint already exists. (Version: $oldSdkVersion)"
 fi
+# Run clean just in case
+echo "🧹 Cleaning build files..."
+flutter clean
+
+# Get the packages
+echo "📦 Step 5: Updating dependencies..."
+dart pub get
 # 5.1 Update all imports
 echo ""
 echo "🛠 Step 5.1: Updating all Dart imports from 'package:$oldAppName/' to 'package:$appName/'..."
 find ./lib -type f -name "*.dart" -print0 | xargs -0 sed -i.bak "s/package:${oldAppName}\//package:${appName}\//g"
 echo "✅ All Dart imports updated."
-# 5.2 Update AndroidManifest.xml label
-echo ""
-echo "🛠 Step 5.2: Updating app label in AndroidManifest.xml..."
-sed -i.bak "s/android:label=\"[^\"]*\"/android:label=\"${appName}\"/" android/app/src/main/AndroidManifest.xml
-echo "✅ AndroidManifest app label updated."
+
+# 5.2 Update app name label
+echo "🛠 Step 5.2: Updating app label..."
+dart run rename setAppName --value "$appTitle" --targets android,ios,macos,linux,web,windows || true
+echo "✅ App name updated."
+
 
 # 7. Update package name
 echo ""
-echo "📦 Step 7: Updating Android/iOS package name..."
-flutter pub get
-flutter pub run change_app_package_name:main "$packageName"
+echo "📦 Step 7: Updating Android/iOS/Macos/Linux/Web/Windows package name..."
+dart run rename setBundleId --value "$packageName" --targets android,ios,macos,linux,web,windows || true
 echo "✅ Package name updated."
 
 # 9. Final pub get
