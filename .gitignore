@@ -16,7 +16,9 @@
 .idea/
 
 # Visual Studio Code related
-.vscode/
+.vscode/*
+#Preserve the tasks
+!.vscode/tasks.json
 
 # Flutter/Dart/Pub related
 **/doc/api/
