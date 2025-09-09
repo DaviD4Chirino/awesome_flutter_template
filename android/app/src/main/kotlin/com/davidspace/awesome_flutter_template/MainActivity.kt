@@ -1,4 +1,4 @@
-package com.example.awesome_flutter_template
+package com.davidspace.awesome_flutter_template
 
 import io.flutter.embedding.android.FlutterActivity
 
