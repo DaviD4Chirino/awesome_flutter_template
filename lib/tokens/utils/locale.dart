@@ -5,7 +5,7 @@ import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/mode
 
 String getStoredLocale() {
   return LocalStorage.getString(LocalStoragePaths.locale) ??
-      Platform.localeName.split("_").first;
+      Platform.localeName.split(RegExp(r'[_-]')).first;
 }
 
 Future<bool> saveLocale(String locale) async {
