@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/common/constants/assets.dart';
+import 'package:awesome_flutter_template/common/constants/assets.gen.dart';
 import 'package:awesome_flutter_template/common/extensions/double_extensions/sized_box_extension.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
@@ -19,8 +19,7 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         children: [
           AppSizing.xxl.sizedBoxH,
-          Image.asset(
-            Assets.logoExtended,
+          Assets.icons.logo.extended.image(
             width: AppSizing.xxxl,
             height: AppSizing.xxxl,
           ),

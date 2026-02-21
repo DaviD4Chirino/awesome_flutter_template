@@ -30,7 +30,6 @@ dependencies:
   slang: ^4.12.1
   slang_flutter: ^4.12.1
   flutter_localized_locales: ^2.0.5
-  change_app_package_name: ^1.5.0
 
 dev_dependencies:
   flutter_test:
@@ -38,6 +37,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   custom_lint: ^0.8.0
   build_runner: ^2.7.1
+  flutter_gen_runner: ^5.12.0
   riverpod_generator: ^3.0.3
   riverpod_lint: ^3.0.3
   freezed: ^3.2.3
@@ -46,10 +46,13 @@ dev_dependencies:
   rename: ^3.1.0
 
 flutter:
-  generate: true
   uses-material-design: true
   assets:
-    - assets/icons/logo/logo.png
-    - assets/icons/logo/logo-extended.png
-    - assets/icons/logo/logo-dark.png
-    - assets/icons/logo/logo-extended-dark.png
+    - assets/icons/logo/light.png
+    - assets/icons/logo/extended.png
+    - assets/icons/logo/dark.png
+    - assets/icons/logo/extended_dark.png
+
+flutter_gen:
+  output: lib/common/constants/
+  parse_metadata: true
