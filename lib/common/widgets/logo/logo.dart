@@ -92,7 +92,7 @@ class Logo extends ConsumerWidget {
     );
   }
 
-  Logo.icon({
+  const Logo.icon({
     super.key,
     this.bundle,
     this.frameBuilder,
@@ -118,7 +118,7 @@ class Logo extends ConsumerWidget {
     this.cacheHeight,
   }) : type = LogoType.icon;
 
-  Logo.extended({
+  const Logo.extended({
     super.key,
     this.bundle,
     this.frameBuilder,

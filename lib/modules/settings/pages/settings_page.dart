@@ -1,4 +1,5 @@
 import 'package:awesome_flutter_template/common/widgets/logo/logo.dart';
+import 'package:awesome_flutter_template/common/widgets/orientation_builder/responsive_orientation_widget.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
@@ -17,16 +18,13 @@ class SettingsPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var t = strings.modules.settings;
-    var isPortrait =
-        MediaQuery.of(context).orientation ==
-        Orientation.portrait;
-    // var t = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(title: Text(t.title)),
-      body: isPortrait
-          ? PortraitView(options: options)
-          : LandscapeView(options: options),
+      body: ResponsiveOrientationWidget(
+        portraitWidget: PortraitView(options: options),
+        landscapeWidget: LandscapeView(options: options),
+      ),
     );
   }
 }
@@ -74,8 +72,8 @@ class PortraitView extends StatelessWidget {
           padding: const EdgeInsets.all(AppSpacing.xxl),
           child: Logo.extended(
             fit: BoxFit.contain,
-            width: AppSizing.xxxl,
-            height: AppSizing.xxxl,
+            width: AppSizing.xl,
+            height: AppSizing.xl,
           ),
         ),
         Divider(),
