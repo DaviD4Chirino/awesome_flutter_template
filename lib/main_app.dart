@@ -1,7 +1,8 @@
+import 'package:awesome_flutter_template/common/settings/scroll_behavior.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
-import 'package:awesome_flutter_template/tokens/app/app_routes.dart';
-import 'package:awesome_flutter_template/tokens/app/app_theme.dart';
+import 'package:awesome_flutter_template/common/constants/app/app_routes.dart';
+import 'package:awesome_flutter_template/common/constants/app/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
@@ -32,6 +33,8 @@ class _MainAppState extends ConsumerState<MainApp> {
             GlobalMaterialLocalizations.delegates,
         locale: TranslationProvider.of(context).flutterLocale,
         supportedLocales: AppLocaleUtils.supportedLocales,
+
+        scrollBehavior: const CustomScrollBehavior(),
       ),
     );
   }

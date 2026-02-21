@@ -3,8 +3,8 @@ import 'package:awesome_flutter_template/common/widgets/orientation_builder/resp
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
-import 'package:awesome_flutter_template/tokens/app/app_sizing.dart';
-import 'package:awesome_flutter_template/tokens/app/app_spacing.dart';
+import 'package:awesome_flutter_template/common/constants/app/app_sizing.dart';
+import 'package:awesome_flutter_template/common/constants/app/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 class SettingsPage extends StatelessWidget {
