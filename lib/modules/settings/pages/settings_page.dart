@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/common/logo/logo.dart';
+import 'package:awesome_flutter_template/common/widgets/logo/logo.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
