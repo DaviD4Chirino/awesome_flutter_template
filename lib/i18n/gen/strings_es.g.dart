@@ -3,6 +3,7 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
@@ -10,7 +11,7 @@ import 'package:slang/generated.dart';
 import 'strings.g.dart';
 
 // Path: <root>
-class TranslationsEs implements Translations {
+class TranslationsEs with BaseTranslations<AppLocale, Translations> implements Translations {
 	/// You can call this constructor and build your own translation instance of this locale.
 	/// Constructing via the enum [AppLocale.build] is preferred.
 	TranslationsEs({Map<String, Node>? overrides, PluralResolver? cardinalResolver, PluralResolver? ordinalResolver, TranslationMetadata<AppLocale, Translations>? meta})
@@ -113,28 +114,26 @@ class _TranslationsModulesSettingsThemeSwitcherSubtitleEs implements Translation
 	@override String get toDark => 'Cambiar a tema oscuro';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <es>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on TranslationsEs {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'appName': return 'Plantilla de Flutter';
-			case 'modules.home.title': return 'Inicio';
-			case 'modules.home.FABTooltip': return 'Aumentar';
-			case 'modules.home.counterTitle': return 'Contador';
-			case 'modules.home.counter': return ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n,
-				zero: 'No has hecho clic',
-				one: 'Has hecho clic ${n} vez',
-				other: 'Has hecho clic ${n} veces',
-			);
-			case 'modules.settings.title': return 'Configuración';
-			case 'modules.settings.languageSwitcher.title': return 'Idioma';
-			case 'modules.settings.languageSwitcher.subtitle': return 'Cambiar el idioma';
-			case 'modules.settings.themeSwitcher.title': return 'Cambiar el brillo de la aplicación';
-			case 'modules.settings.themeSwitcher.subtitle.toLight': return 'Cambiar a tema claro';
-			case 'modules.settings.themeSwitcher.subtitle.toDark': return 'Cambiar a tema oscuro';
-			default: return null;
-		}
+		return switch (path) {
+			'appName' => 'Plantilla de Flutter',
+			'modules.home.title' => 'Inicio',
+			'modules.home.FABTooltip' => 'Aumentar',
+			'modules.home.counterTitle' => 'Contador',
+			'modules.home.counter' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('es'))(n, zero: 'No has hecho clic', one: 'Has hecho clic ${n} vez', other: 'Has hecho clic ${n} veces', ), 
+			'modules.settings.title' => 'Configuración',
+			'modules.settings.languageSwitcher.title' => 'Idioma',
+			'modules.settings.languageSwitcher.subtitle' => 'Cambiar el idioma',
+			'modules.settings.themeSwitcher.title' => 'Cambiar el brillo de la aplicación',
+			'modules.settings.themeSwitcher.subtitle.toLight' => 'Cambiar a tema claro',
+			'modules.settings.themeSwitcher.subtitle.toDark' => 'Cambiar a tema oscuro',
+			_ => null,
+		};
 	}
 }
-

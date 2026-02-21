@@ -3,12 +3,13 @@
 ///
 // coverage:ignore-file
 // ignore_for_file: type=lint, unused_import
+// dart format off
 
 part of 'strings.g.dart';
 
 // Path: <root>
 typedef TranslationsEn = Translations; // ignore: unused_element
-class Translations implements BaseTranslations<AppLocale, Translations> {
+class Translations with BaseTranslations<AppLocale, Translations> {
 	/// Returns the current translations of the given [context].
 	///
 	/// Usage:
@@ -141,28 +142,26 @@ class TranslationsModulesSettingsThemeSwitcherSubtitleEn {
 	String get toDark => 'Set to dark mode';
 }
 
-/// Flat map(s) containing all translations.
+/// The flat map containing all translations for locale <en>.
 /// Only for edge cases! For simple maps, use the map function of this library.
+///
+/// The Dart AOT compiler has issues with very large switch statements,
+/// so the map is split into smaller functions (512 entries each).
 extension on Translations {
 	dynamic _flatMapFunction(String path) {
-		switch (path) {
-			case 'appName': return 'Awesome Flutter Template';
-			case 'modules.home.title': return 'Home';
-			case 'modules.home.FABTooltip': return 'Increment';
-			case 'modules.home.counterTitle': return 'Counter';
-			case 'modules.home.counter': return ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n,
-				zero: 'You have not clicked on any time',
-				one: 'You have clicked on ${n} time',
-				other: 'You have clicked on ${n} times',
-			);
-			case 'modules.settings.title': return 'Settings';
-			case 'modules.settings.languageSwitcher.title': return 'Language';
-			case 'modules.settings.languageSwitcher.subtitle': return 'Select the language you want to use';
-			case 'modules.settings.themeSwitcher.title': return 'Set the brightness of the app';
-			case 'modules.settings.themeSwitcher.subtitle.toLight': return 'Set to light mode';
-			case 'modules.settings.themeSwitcher.subtitle.toDark': return 'Set to dark mode';
-			default: return null;
-		}
+		return switch (path) {
+			'appName' => 'Awesome Flutter Template',
+			'modules.home.title' => 'Home',
+			'modules.home.FABTooltip' => 'Increment',
+			'modules.home.counterTitle' => 'Counter',
+			'modules.home.counter' => ({required num n}) => (_root.$meta.cardinalResolver ?? PluralResolvers.cardinal('en'))(n, zero: 'You have not clicked on any time', one: 'You have clicked on ${n} time', other: 'You have clicked on ${n} times', ), 
+			'modules.settings.title' => 'Settings',
+			'modules.settings.languageSwitcher.title' => 'Language',
+			'modules.settings.languageSwitcher.subtitle' => 'Select the language you want to use',
+			'modules.settings.themeSwitcher.title' => 'Set the brightness of the app',
+			'modules.settings.themeSwitcher.subtitle.toLight' => 'Set to light mode',
+			'modules.settings.themeSwitcher.subtitle.toDark' => 'Set to dark mode',
+			_ => null,
+		};
 	}
 }
-

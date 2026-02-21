@@ -15,8 +15,7 @@ class MainApp extends ConsumerStatefulWidget {
 }
 
 class _MainAppState extends ConsumerState<MainApp> {
-  ThemeMode get themeModeProvider =>
-      ref.watch(themeModeNotifierProvider);
+  ThemeMode get themeMode => ref.watch(themeModeProvider);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +25,7 @@ class _MainAppState extends ConsumerState<MainApp> {
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
         darkTheme: AppTheme.dark,
-        themeMode: themeModeProvider,
+        themeMode: themeMode,
         initialRoute: AppRoutes.initial,
         routes: AppRoutes.routes,
         localizationsDelegates:

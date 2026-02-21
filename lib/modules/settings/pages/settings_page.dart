@@ -1,4 +1,5 @@
-import 'package:awesome_flutter_template/extensions/double_extensions/sized_box_extension.dart';
+import 'package:awesome_flutter_template/common/constants/assets.dart';
+import 'package:awesome_flutter_template/common/extensions/double_extensions/sized_box_extension.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
@@ -19,7 +20,7 @@ class SettingsPage extends StatelessWidget {
         children: [
           AppSizing.xxl.sizedBoxH,
           Image.asset(
-            "assets/icons/logo/logo.png",
+            Assets.logoExtended,
             width: AppSizing.xxxl,
             height: AppSizing.xxxl,
           ),
