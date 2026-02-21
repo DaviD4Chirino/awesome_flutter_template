@@ -1,5 +1,5 @@
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
-import 'package:awesome_flutter_template/providers/theme_mode_provider.dart';
+import 'package:awesome_flutter_template/common/providers/theme_mode_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
