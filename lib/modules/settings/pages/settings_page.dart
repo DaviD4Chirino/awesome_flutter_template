@@ -1,34 +1,86 @@
-import 'package:awesome_flutter_template/common/extensions/double_extensions/sized_box_extension.dart';
 import 'package:awesome_flutter_template/common/logo/logo.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
 import 'package:awesome_flutter_template/tokens/app/app_sizing.dart';
+import 'package:awesome_flutter_template/tokens/app/app_spacing.dart';
 import 'package:flutter/material.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
+  final List<Widget> options = const [
+    ThemeModeSwitchAtom(),
+    LanguageSwitcherAtom(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     var t = strings.modules.settings;
+    var isPortrait =
+        MediaQuery.of(context).orientation ==
+        Orientation.portrait;
     // var t = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(title: Text(t.title)),
-      body: ListView(
+      body: isPortrait
+          ? PortraitView(options: options)
+          : LandscapeView(options: options),
+    );
+  }
+}
+
+class LandscapeView extends StatelessWidget {
+  const LandscapeView({super.key, required this.options});
+
+  final List<Widget> options;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.sm,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: AppSpacing.sm,
         children: [
-          AppSizing.xxl.sizedBoxH,
-          Logo.extended(
+          Expanded(
+            child: Logo.extended(
+              fit: BoxFit.contain,
+              width: AppSizing.xl,
+              height: AppSizing.xl,
+            ),
+          ),
+          VerticalDivider(endIndent: 0),
+          Expanded(child: ListView(children: options)),
+        ],
+      ),
+    );
+  }
+}
+
+class PortraitView extends StatelessWidget {
+  const PortraitView({super.key, required this.options});
+  final List<Widget> options;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(AppSpacing.xxl),
+          child: Logo.extended(
+            fit: BoxFit.contain,
             width: AppSizing.xxxl,
             height: AppSizing.xxxl,
           ),
-          AppSizing.xxl.sizedBoxH,
-          Divider(),
-          ThemeModeSwitchAtom(),
-          LanguageSwitcherAtom(),
-        ],
-      ),
+        ),
+        Divider(),
+        ...options,
+      ],
     );
   }
 }
