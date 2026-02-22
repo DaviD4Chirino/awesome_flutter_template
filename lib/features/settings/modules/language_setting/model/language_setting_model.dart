@@ -9,6 +9,7 @@ abstract class LanguageSettingModel with _$LanguageSettingModel {
   factory LanguageSettingModel({
     @LocaleListConverter()
     required List<Locale> supportedLocales,
+    required String currentLocale,
   }) = _LanguageSettingModel;
 
   factory LanguageSettingModel.fromJson(

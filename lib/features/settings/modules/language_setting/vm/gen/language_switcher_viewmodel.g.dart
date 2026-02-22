@@ -42,7 +42,7 @@ final class LanguageSwitcherViewmodelProvider
 }
 
 String _$languageSwitcherViewmodelHash() =>
-    r'717332a2cd58f0ff961276bc02e3576441dcbd04';
+    r'7076f841e61d8bdbccc6b844c8ef421fd3de8547';
 
 abstract class _$LanguageSwitcherViewmodel
     extends $Notifier<LanguageSettingModel> {

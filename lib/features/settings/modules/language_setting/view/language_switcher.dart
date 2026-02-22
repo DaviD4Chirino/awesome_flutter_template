@@ -1,3 +1,4 @@
+import 'package:awesome_flutter_template/common/repositories/local_storage/language_local_storage_repository.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/features/settings/modules/language_setting/view/language_selector_alert_molecule.dart';
 import 'package:awesome_flutter_template/common/widgets/locale/locale_code_text.dart';
@@ -10,14 +11,13 @@ class LanguageSwitcher extends HookWidget {
   @override
   Widget build(BuildContext context) {
     var t = strings.modules.settings;
+    final languageRepository = LanguageLocalStorageRepository();
 
     return ListTile(
       title: Text(t.languageSwitcher.title),
       leading: const Icon(Icons.translate),
       trailing: LocaleCodeText(
-        TranslationProvider.of(
-          context,
-        ).flutterLocale.toLanguageTag(),
+        languageRepository.loadLocale().toLanguageTag(),
       ),
       subtitle: Text(t.languageSwitcher.subtitle),
       onTap: () {

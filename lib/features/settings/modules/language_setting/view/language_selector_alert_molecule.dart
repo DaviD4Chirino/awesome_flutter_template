@@ -9,6 +9,7 @@ class LanguageSelectorAlertMolecule extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = strings.modules.settings;
+
     final vm = ref.read(
       languageSwitcherViewmodelProvider.notifier,
     );
@@ -29,9 +30,7 @@ class LanguageSelectorAlertMolecule extends ConsumerWidget {
         );
 
         return ListTile(
-          selected:
-              languageTag ==
-              LocaleSettings.currentLocale.languageCode,
+          selected: languageTag == model.currentLocale,
 
           onTap: () async {
             await vm.changeLocale(locale);

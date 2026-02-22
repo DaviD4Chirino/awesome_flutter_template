@@ -12,6 +12,7 @@ _LanguageSettingModel _$LanguageSettingModelFromJson(
   supportedLocales: const LocaleListConverter().fromJson(
     json['supportedLocales'] as List,
   ),
+  currentLocale: json['currentLocale'] as String,
 );
 
 Map<String, dynamic> _$LanguageSettingModelToJson(
@@ -20,4 +21,5 @@ Map<String, dynamic> _$LanguageSettingModelToJson(
   'supportedLocales': const LocaleListConverter().toJson(
     instance.supportedLocales,
   ),
+  'currentLocale': instance.currentLocale,
 };

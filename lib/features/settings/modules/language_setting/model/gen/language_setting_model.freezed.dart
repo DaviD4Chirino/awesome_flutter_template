@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$LanguageSettingModel {
 
-@LocaleListConverter() List<Locale> get supportedLocales;
+@LocaleListConverter() List<Locale> get supportedLocales; String get currentLocale;
 /// Create a copy of LanguageSettingModel
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -28,16 +28,16 @@ $LanguageSettingModelCopyWith<LanguageSettingModel> get copyWith => _$LanguageSe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is LanguageSettingModel&&const DeepCollectionEquality().equals(other.supportedLocales, supportedLocales));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is LanguageSettingModel&&const DeepCollectionEquality().equals(other.supportedLocales, supportedLocales)&&(identical(other.currentLocale, currentLocale) || other.currentLocale == currentLocale));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(supportedLocales));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(supportedLocales),currentLocale);
 
 @override
 String toString() {
-  return 'LanguageSettingModel(supportedLocales: $supportedLocales)';
+  return 'LanguageSettingModel(supportedLocales: $supportedLocales, currentLocale: $currentLocale)';
 }
 
 
@@ -48,7 +48,7 @@ abstract mixin class $LanguageSettingModelCopyWith<$Res>  {
   factory $LanguageSettingModelCopyWith(LanguageSettingModel value, $Res Function(LanguageSettingModel) _then) = _$LanguageSettingModelCopyWithImpl;
 @useResult
 $Res call({
-@LocaleListConverter() List<Locale> supportedLocales
+@LocaleListConverter() List<Locale> supportedLocales, String currentLocale
 });
 
 
@@ -65,10 +65,11 @@ class _$LanguageSettingModelCopyWithImpl<$Res>
 
 /// Create a copy of LanguageSettingModel
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? supportedLocales = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? supportedLocales = null,Object? currentLocale = null,}) {
   return _then(_self.copyWith(
 supportedLocales: null == supportedLocales ? _self.supportedLocales : supportedLocales // ignore: cast_nullable_to_non_nullable
-as List<Locale>,
+as List<Locale>,currentLocale: null == currentLocale ? _self.currentLocale : currentLocale // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 
@@ -153,10 +154,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@LocaleListConverter()  List<Locale> supportedLocales)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@LocaleListConverter()  List<Locale> supportedLocales,  String currentLocale)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _LanguageSettingModel() when $default != null:
-return $default(_that.supportedLocales);case _:
+return $default(_that.supportedLocales,_that.currentLocale);case _:
   return orElse();
 
 }
@@ -174,10 +175,10 @@ return $default(_that.supportedLocales);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@LocaleListConverter()  List<Locale> supportedLocales)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@LocaleListConverter()  List<Locale> supportedLocales,  String currentLocale)  $default,) {final _that = this;
 switch (_that) {
 case _LanguageSettingModel():
-return $default(_that.supportedLocales);case _:
+return $default(_that.supportedLocales,_that.currentLocale);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -194,10 +195,10 @@ return $default(_that.supportedLocales);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@LocaleListConverter()  List<Locale> supportedLocales)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@LocaleListConverter()  List<Locale> supportedLocales,  String currentLocale)?  $default,) {final _that = this;
 switch (_that) {
 case _LanguageSettingModel() when $default != null:
-return $default(_that.supportedLocales);case _:
+return $default(_that.supportedLocales,_that.currentLocale);case _:
   return null;
 
 }
@@ -209,7 +210,7 @@ return $default(_that.supportedLocales);case _:
 @JsonSerializable()
 
 class _LanguageSettingModel implements LanguageSettingModel {
-   _LanguageSettingModel({@LocaleListConverter() required final  List<Locale> supportedLocales}): _supportedLocales = supportedLocales;
+   _LanguageSettingModel({@LocaleListConverter() required final  List<Locale> supportedLocales, required this.currentLocale}): _supportedLocales = supportedLocales;
   factory _LanguageSettingModel.fromJson(Map<String, dynamic> json) => _$LanguageSettingModelFromJson(json);
 
  final  List<Locale> _supportedLocales;
@@ -219,6 +220,7 @@ class _LanguageSettingModel implements LanguageSettingModel {
   return EqualUnmodifiableListView(_supportedLocales);
 }
 
+@override final  String currentLocale;
 
 /// Create a copy of LanguageSettingModel
 /// with the given fields replaced by the non-null parameter values.
@@ -233,16 +235,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageSettingModel&&const DeepCollectionEquality().equals(other._supportedLocales, _supportedLocales));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _LanguageSettingModel&&const DeepCollectionEquality().equals(other._supportedLocales, _supportedLocales)&&(identical(other.currentLocale, currentLocale) || other.currentLocale == currentLocale));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_supportedLocales));
+int get hashCode => Object.hash(runtimeType,const DeepCollectionEquality().hash(_supportedLocales),currentLocale);
 
 @override
 String toString() {
-  return 'LanguageSettingModel(supportedLocales: $supportedLocales)';
+  return 'LanguageSettingModel(supportedLocales: $supportedLocales, currentLocale: $currentLocale)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$LanguageSettingModelCopyWith<$Res> implements $LanguageSe
   factory _$LanguageSettingModelCopyWith(_LanguageSettingModel value, $Res Function(_LanguageSettingModel) _then) = __$LanguageSettingModelCopyWithImpl;
 @override @useResult
 $Res call({
-@LocaleListConverter() List<Locale> supportedLocales
+@LocaleListConverter() List<Locale> supportedLocales, String currentLocale
 });
 
 
@@ -270,10 +272,11 @@ class __$LanguageSettingModelCopyWithImpl<$Res>
 
 /// Create a copy of LanguageSettingModel
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? supportedLocales = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? supportedLocales = null,Object? currentLocale = null,}) {
   return _then(_LanguageSettingModel(
 supportedLocales: null == supportedLocales ? _self._supportedLocales : supportedLocales // ignore: cast_nullable_to_non_nullable
-as List<Locale>,
+as List<Locale>,currentLocale: null == currentLocale ? _self.currentLocale : currentLocale // ignore: cast_nullable_to_non_nullable
+as String,
   ));
 }
 

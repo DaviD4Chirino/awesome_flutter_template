@@ -12,10 +12,14 @@ part 'gen/language_switcher_viewmodel.g.dart';
 class LanguageSwitcherViewmodel
     extends _$LanguageSwitcherViewmodel {
   final languageRepository = LanguageLocalStorageRepository();
+
   @override
   LanguageSettingModel build() {
     return LanguageSettingModel(
       supportedLocales: AppLocaleUtils.supportedLocales.toList(),
+      currentLocale: languageRepository
+          .loadLocale()
+          .toLanguageTag(),
     );
   }
 
@@ -39,5 +43,9 @@ class LanguageSwitcherViewmodel
   Future<void> changeLocale(Locale locale) async {
     LocaleSettings.setLocaleRaw(locale.toLanguageTag());
     languageRepository.saveLocale(locale);
+
+    state = state.copyWith(
+      currentLocale: locale.toLanguageTag(),
+    );
   }
 }
