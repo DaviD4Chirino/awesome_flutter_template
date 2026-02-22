@@ -1,7 +1,7 @@
 import 'package:awesome_flutter_template/common/widgets/logo/logo.dart';
 import 'package:awesome_flutter_template/common/widgets/orientation_builder/responsive_orientation_widget.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
-import 'package:awesome_flutter_template/modules/settings/atoms/language_switcher_atom.dart';
+import 'package:awesome_flutter_template/features/settings/modules/language_setting/view/language_switcher.dart';
 import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
 import 'package:awesome_flutter_template/common/constants/app/app_sizing.dart';
 import 'package:awesome_flutter_template/common/constants/app/app_spacing.dart';
@@ -12,7 +12,7 @@ class SettingsPage extends StatelessWidget {
 
   final List<Widget> options = const [
     ThemeModeSwitchAtom(),
-    LanguageSwitcherAtom(),
+    LanguageSwitcher(),
   ];
 
   @override

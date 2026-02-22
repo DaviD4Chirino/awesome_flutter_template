@@ -1,5 +1,5 @@
 import 'package:awesome_flutter_template/features/home/pages/home_page.dart';
-import 'package:awesome_flutter_template/modules/settings/pages/settings_page.dart';
+import 'package:awesome_flutter_template/features/settings/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 
 abstract class AppRoutes {
