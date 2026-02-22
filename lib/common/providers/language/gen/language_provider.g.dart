@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of '../language_switcher_viewmodel.dart';
+part of '../language_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -9,28 +9,28 @@ part of '../language_switcher_viewmodel.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(LanguageSwitcherViewmodel)
-const languageSwitcherViewmodelProvider = LanguageSwitcherViewmodelProvider._();
+@ProviderFor(LanguageNotifier)
+const languageProvider = LanguageNotifierProvider._();
 
-final class LanguageSwitcherViewmodelProvider
-    extends $NotifierProvider<LanguageSwitcherViewmodel, LanguageSettingModel> {
-  const LanguageSwitcherViewmodelProvider._()
+final class LanguageNotifierProvider
+    extends $NotifierProvider<LanguageNotifier, LanguageSettingModel> {
+  const LanguageNotifierProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'languageSwitcherViewmodelProvider',
+        name: r'languageProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$languageSwitcherViewmodelHash();
+  String debugGetCreateSourceHash() => _$languageNotifierHash();
 
   @$internal
   @override
-  LanguageSwitcherViewmodel create() => LanguageSwitcherViewmodel();
+  LanguageNotifier create() => LanguageNotifier();
 
   /// {@macro riverpod.override_with_value}
   Override overrideWithValue(LanguageSettingModel value) {
@@ -41,11 +41,9 @@ final class LanguageSwitcherViewmodelProvider
   }
 }
 
-String _$languageSwitcherViewmodelHash() =>
-    r'7076f841e61d8bdbccc6b844c8ef421fd3de8547';
+String _$languageNotifierHash() => r'be7205c0902dc9b349e2d042df9821aec60074f3';
 
-abstract class _$LanguageSwitcherViewmodel
-    extends $Notifier<LanguageSettingModel> {
+abstract class _$LanguageNotifier extends $Notifier<LanguageSettingModel> {
   LanguageSettingModel build();
   @$mustCallSuper
   @override

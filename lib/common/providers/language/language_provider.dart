@@ -6,20 +6,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'gen/language_switcher_viewmodel.g.dart';
+part 'gen/language_provider.g.dart';
 
 @riverpod
-class LanguageSwitcherViewmodel
-    extends _$LanguageSwitcherViewmodel {
+class LanguageNotifier extends _$LanguageNotifier {
   final languageRepository = LanguageLocalStorageRepository();
 
   @override
   LanguageSettingModel build() {
     return LanguageSettingModel(
       supportedLocales: AppLocaleUtils.supportedLocales.toList(),
-      currentLocale: languageRepository
-          .loadLocale()
-          .toLanguageTag(),
+      currentLocale: languageRepository.loadLocale().toLanguageTag(),
     );
   }
 
@@ -30,13 +27,8 @@ class LanguageSwitcherViewmodel
         languageTag;
   }
 
-  String getLocalizedName(
-    String languageTag,
-    BuildContext context,
-  ) {
-    return LocaleNames.of(
-          context,
-        )?.nameOf(languageTag)?.capitalize ??
+  String getLocalizedName(String languageTag, BuildContext context) {
+    return LocaleNames.of(context)?.nameOf(languageTag)?.capitalize ??
         languageTag;
   }
 
@@ -44,8 +36,6 @@ class LanguageSwitcherViewmodel
     LocaleSettings.setLocaleRaw(locale.toLanguageTag());
     languageRepository.saveLocale(locale);
 
-    state = state.copyWith(
-      currentLocale: locale.toLanguageTag(),
-    );
+    state = state.copyWith(currentLocale: locale.toLanguageTag());
   }
 }

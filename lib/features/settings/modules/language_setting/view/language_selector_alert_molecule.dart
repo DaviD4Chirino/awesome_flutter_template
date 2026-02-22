@@ -1,4 +1,4 @@
-import 'package:awesome_flutter_template/features/settings/modules/language_setting/vm/language_switcher_viewmodel.dart';
+import 'package:awesome_flutter_template/common/providers/language/language_provider.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/common/widgets/locale/locale_code_text.dart';
 import 'package:flutter/material.dart';
@@ -10,24 +10,17 @@ class LanguageSelectorAlertMolecule extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final t = strings.modules.settings;
 
-    final vm = ref.read(
-      languageSwitcherViewmodelProvider.notifier,
-    );
-    final model = ref.watch(languageSwitcherViewmodelProvider);
+    final vm = ref.read(languageProvider.notifier);
+    final model = ref.watch(languageProvider);
 
     return SimpleDialog(
       title: Text(t.title),
       children: model.supportedLocales.map((locale) {
         final languageTag = locale.toLanguageTag();
 
-        final nativeLocaleName = vm.getNativeLocaleName(
-          languageTag,
-        );
+        final nativeLocaleName = vm.getNativeLocaleName(languageTag);
 
-        final localizedName = vm.getLocalizedName(
-          languageTag,
-          context,
-        );
+        final localizedName = vm.getLocalizedName(languageTag, context);
 
         return ListTile(
           selected: languageTag == model.currentLocale,

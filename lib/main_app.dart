@@ -1,3 +1,4 @@
+import 'package:awesome_flutter_template/common/providers/language/language_provider.dart';
 import 'package:awesome_flutter_template/common/providers/theme_mode/theme_mode_provider.dart';
 import 'package:awesome_flutter_template/common/settings/scroll_behavior.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
@@ -13,6 +14,7 @@ class MainApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final themeMode = ref.watch(themeModeProvider);
+    final language = ref.watch(languageProvider);
     return Layout(
       child: MaterialApp(
         title: "Awesome Flutter Template",
@@ -23,7 +25,7 @@ class MainApp extends ConsumerWidget {
         initialRoute: AppRoutes.initial,
         routes: AppRoutes.routes,
         localizationsDelegates: GlobalMaterialLocalizations.delegates,
-        locale: TranslationProvider.of(context).flutterLocale,
+        locale: Locale(language.currentLocale),
         supportedLocales: AppLocaleUtils.supportedLocales,
 
         scrollBehavior: const CustomScrollBehavior(),
