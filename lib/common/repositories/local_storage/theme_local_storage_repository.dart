@@ -1,6 +1,6 @@
 import 'package:awesome_flutter_template/common/repositories/theme_repository.dart';
 import 'package:awesome_flutter_template/common/services/local_storage_service.dart';
-import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage_keys.dart';
+import 'package:awesome_flutter_template/common/services/local_storage_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
