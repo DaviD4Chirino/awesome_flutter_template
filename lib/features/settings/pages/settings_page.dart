@@ -2,7 +2,7 @@ import 'package:awesome_flutter_template/common/widgets/logo/logo.dart';
 import 'package:awesome_flutter_template/common/widgets/orientation_builder/responsive_orientation_widget.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
 import 'package:awesome_flutter_template/features/settings/modules/language_setting/view/language_switcher.dart';
-import 'package:awesome_flutter_template/modules/settings/atoms/theme_mode_switch_atom.dart';
+import 'package:awesome_flutter_template/features/settings/modules/theme_mode_setting/view/theme_mode_switcher.dart';
 import 'package:awesome_flutter_template/common/constants/app/app_sizing.dart';
 import 'package:awesome_flutter_template/common/constants/app/app_spacing.dart';
 import 'package:flutter/material.dart';
@@ -10,10 +10,7 @@ import 'package:flutter/material.dart';
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
 
-  final List<Widget> options = const [
-    ThemeModeSwitchAtom(),
-    LanguageSwitcher(),
-  ];
+  final List<Widget> options = const [ThemeModeSwitcher(), LanguageSwitcher()];
 
   @override
   Widget build(BuildContext context) {
@@ -37,9 +34,7 @@ class LandscapeView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.sm,
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.center,

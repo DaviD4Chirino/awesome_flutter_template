@@ -41,7 +41,7 @@ final class ThemeModeNotifierProvider
   }
 }
 
-String _$themeModeNotifierHash() => r'c5b2cb705f58bc4872f8bdd73326c1553fc2ca22';
+String _$themeModeNotifierHash() => r'8bc34333524f4c12bc5e0e9ab80e1f61e626fc69';
 
 abstract class _$ThemeModeNotifier extends $Notifier<ThemeMode> {
   ThemeMode build();

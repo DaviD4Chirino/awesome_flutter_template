@@ -1,5 +1,5 @@
 import 'package:awesome_flutter_template/common/constants/assets.gen.dart';
-import 'package:awesome_flutter_template/common/providers/theme_mode_provider.dart';
+import 'package:awesome_flutter_template/common/providers/theme_mode/theme_mode_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -37,10 +37,8 @@ class Logo extends ConsumerWidget {
   final LogoType type;
 
   final AssetBundle? bundle;
-  final Widget Function(BuildContext, Widget, int?, bool)?
-  frameBuilder;
-  final Widget Function(BuildContext, Object, StackTrace?)?
-  errorBuilder;
+  final Widget Function(BuildContext, Widget, int?, bool)? frameBuilder;
+  final Widget Function(BuildContext, Object, StackTrace?)? errorBuilder;
   final String? semanticLabel;
   final bool excludeFromSemantics;
   final double? scale;
