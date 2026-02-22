@@ -1,6 +1,6 @@
 import 'package:awesome_flutter_template/features/settings/modules/language_setting/vm/language_switcher_viewmodel.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
-import 'package:awesome_flutter_template/tokens/utils/atoms/locale_code_atom.dart';
+import 'package:awesome_flutter_template/common/widgets/locale/locale_code_text.dart';
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
@@ -38,7 +38,7 @@ class LanguageSelectorAlertMolecule extends ConsumerWidget {
             if (!context.mounted) return;
             Navigator.of(context).pop();
           },
-          leading: LocaleCodeAtom(languageTag),
+          leading: LocaleCodeText(languageTag),
           title: Text("$nativeLocaleName ($localizedName)"),
         );
       }).toList(),

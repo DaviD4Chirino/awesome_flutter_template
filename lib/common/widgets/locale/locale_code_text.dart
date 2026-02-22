@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class LocaleCodeAtom extends StatelessWidget {
-  const LocaleCodeAtom(this.code, {super.key, this.textStyle});
+class LocaleCodeText extends StatelessWidget {
+  const LocaleCodeText(this.code, {super.key, this.textStyle});
 
   final String code;
   final TextStyle? textStyle;
@@ -11,7 +11,8 @@ class LocaleCodeAtom extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Text(
       code.toUpperCase(),
-      style: textStyle ??
+      style:
+          textStyle ??
           TextStyle(
             fontSize: theme.textTheme.bodyLarge?.fontSize,
             fontWeight: FontWeight.bold,
