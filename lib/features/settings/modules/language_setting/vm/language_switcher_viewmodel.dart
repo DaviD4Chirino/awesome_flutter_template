@@ -1,6 +1,6 @@
+import 'package:awesome_flutter_template/common/repositories/local_storage/language_local_storage_repository.dart';
 import 'package:awesome_flutter_template/features/settings/modules/language_setting/model/language_setting_model.dart';
 import 'package:awesome_flutter_template/i18n/gen/strings.g.dart';
-import 'package:awesome_flutter_template/tokens/utils/locale.dart';
 import 'package:flex_color_scheme/flex_color_scheme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localized_locales/flutter_localized_locales.dart';
@@ -11,6 +11,7 @@ part 'gen/language_switcher_viewmodel.g.dart';
 @riverpod
 class LanguageSwitcherViewmodel
     extends _$LanguageSwitcherViewmodel {
+  final languageRepository = LanguageLocalStorageRepository();
   @override
   LanguageSettingModel build() {
     return LanguageSettingModel(
@@ -37,6 +38,6 @@ class LanguageSwitcherViewmodel
 
   Future<void> changeLocale(Locale locale) async {
     LocaleSettings.setLocaleRaw(locale.toLanguageTag());
-    saveLocale(locale.toLanguageTag());
+    languageRepository.saveLocale(locale);
   }
 }

@@ -1,5 +1,5 @@
-import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage.dart';
-import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage_paths.dart';
+import 'package:awesome_flutter_template/common/services/local_storage_service.dart';
+import 'package:awesome_flutter_template/tokens/utils/modules/local_storage/models/local_storage_keys.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -11,7 +11,9 @@ part 'gen/theme_mode_provider.g.dart';
 class ThemeModeNotifier extends _$ThemeModeNotifier {
   @override
   ThemeMode build() {
-    if (LocalStorage.getBool(LocalStoragePaths.themeMode) ==
+    if (LocalStorageService.getBool(
+          LocalStorageKeys.themeMode,
+        ) ==
         null) {
       return SchedulerBinding
                   .instance
@@ -21,7 +23,9 @@ class ThemeModeNotifier extends _$ThemeModeNotifier {
           ? ThemeMode.dark
           : ThemeMode.light;
     } else {
-      return LocalStorage.getBool(LocalStoragePaths.themeMode)!
+      return LocalStorageService.getBool(
+            LocalStorageKeys.themeMode,
+          )!
           ? ThemeMode.light
           : ThemeMode.dark;
     }
@@ -38,13 +42,19 @@ class ThemeModeNotifier extends _$ThemeModeNotifier {
   void setDark() {
     state = ThemeMode.dark;
     _setStatusBarColor();
-    LocalStorage.setBool(LocalStoragePaths.themeMode, false);
+    LocalStorageService.setBool(
+      LocalStorageKeys.themeMode,
+      false,
+    );
   }
 
   void setLight() {
     state = ThemeMode.light;
     _setStatusBarColor();
-    LocalStorage.setBool(LocalStoragePaths.themeMode, true);
+    LocalStorageService.setBool(
+      LocalStorageKeys.themeMode,
+      true,
+    );
   }
 
   void _setStatusBarColor() {

@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-class LocalStorage {
+class LocalStorageService {
   static SharedPreferences? pref;
 
   static Future<void> init() async {
